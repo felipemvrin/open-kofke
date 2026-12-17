@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { DashboardPage } from './dashboard-page'
 
 describe('DashboardPage', () => {
   it('describes the platform as supporting independent restaurant workspaces', () => {
-    render(<DashboardPage />)
+    render(<MemoryRouter><DashboardPage /></MemoryRouter>)
 
     expect(screen.getByText('Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Tres pasos para publicar' })).toBeInTheDocument()

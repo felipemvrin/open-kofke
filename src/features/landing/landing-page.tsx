@@ -1,6 +1,7 @@
-import { ArrowRight, Check, Layers3, MenuSquare, QrCode, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Layers3, MenuSquare, Sparkles } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import { RestaurantScene } from '@/components/brand/restaurant-scene'
 import { Wordmark } from '@/components/brand/wordmark'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button-variants'
@@ -27,12 +28,6 @@ const benefits = [
   },
 ]
 
-const sampleDishes = [
-  { name: 'Betarraga asada', note: 'Labneh, nuez, aceite de eneldo', price: '$12.500' },
-  { name: 'Pescado de mercado', note: 'Hinojo, limón en conserva, caldo de hierbas', price: '$18.900' },
-  { name: 'Risotto de hongos', note: 'Queso maduro, tomillo, migas de oliva', price: '$16.500' },
-]
-
 export function LandingPage() {
   const reduceMotion = useReducedMotion()
   const reveal = reduceMotion ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 } }
@@ -47,54 +42,27 @@ export function LandingPage() {
             <h1 className="text-balance mt-8 max-w-3xl font-display text-6xl leading-[0.88] tracking-[-0.035em] sm:text-7xl lg:text-[6.25rem]">
               Una mejor forma de presentar tu <span className="italic text-olive-dark">carta.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-base leading-8 text-ink/58 sm:text-lg">
-              OPEN KOFKE ofrece a los restaurantes un espacio digital cuidado: fácil de gestionar, hermoso para compartir y preparado para crecer.
+            <p className="mt-8 max-w-lg text-base leading-8 text-ink/58 sm:text-lg">
+              Crea tu carta, publícala y compártela desde un espacio simple y cuidado.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link to="/app" className={buttonVariants({ size: 'lg' })}>Crea tu espacio de trabajo <ArrowRight className="size-4" aria-hidden="true" /></Link>
               <a href="#experience" className={cn(buttonVariants({ variant: 'secondary', size: 'lg' }))}>Explora la experiencia</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink/45">
-              {['Pensado para móviles', 'Cartas independientes', 'Diseño premium'].map((item) => (
+              {['Rápida de gestionar', 'Lista para compartir', 'Diseñada para móviles'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2"><Check className="size-3.5 text-olive" aria-hidden="true" /> {item}</span>
               ))}
             </div>
           </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, rotate: 2 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.94, rotate: 2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-lg lg:max-w-none"
           >
-            <div className="absolute -left-5 top-16 hidden rounded-2xl bg-clay px-5 py-4 text-white shadow-card sm:block">
-              <QrCode className="size-5" aria-hidden="true" />
-              <p className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.18em]">Escanea y descubre</p>
-            </div>
-            <Card className="overflow-hidden bg-paper p-3 shadow-card">
-              <div className="rounded-[1rem] bg-ink text-ivory">
-                <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                  <span className="font-display text-2xl">Oliva</span>
-                  <span className="editorial-label text-white/45">Cena · Invierno</span>
-                </div>
-                <div className="px-7 pb-8 pt-9 sm:px-10">
-                  <p className="editorial-label text-white/40">Desde la cocina</p>
-                  <h2 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Una temporada en la mesa.</h2>
-                  <div className="mt-10 divide-y divide-white/10">
-                    {sampleDishes.map((dish) => (
-                      <div key={dish.name} className="grid grid-cols-[1fr_auto] gap-3 py-5">
-                        <div>
-                          <h3 className="font-display text-2xl">{dish.name}</h3>
-                          <p className="mt-1 text-[0.68rem] leading-5 text-white/45">{dish.note}</p>
-                        </div>
-                        <span className="pt-1 text-[0.67rem] font-semibold tracking-wide text-white/65">{dish.price}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-8 text-center text-[0.58rem] font-bold uppercase tracking-[0.2em] text-white/30">Infórmanos sobre cualquier alergia</p>
-                </div>
-              </div>
-            </Card>
+            <RestaurantScene />
           </motion.div>
         </div>
       </section>
