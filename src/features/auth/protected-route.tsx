@@ -16,7 +16,7 @@ export function ProtectedRoute() {
     )
   }
 
-  if (!user) return <Navigate to="/sign-in" replace state={{ from: `${location.pathname}${location.search}${location.hash}` }} />
+  if (!user) return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search + location.hash }} />
 
   return <Outlet />
 }
