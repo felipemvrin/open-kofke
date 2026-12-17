@@ -32,13 +32,14 @@
 - Safe item image upload and deletion with publication-aware access.
 - Empty, loading, error, and confirmation states with live public preview.
 
-## Phase 5 — Public publication
+## Phase 5 — Production publication (in progress)
 
-1. Resolve published restaurant/menu data through the permanent slug route.
-2. Build accessible mobile-first category navigation and dish cards.
-3. Add restaurant SEO metadata, share image strategy, and analytics events.
-4. Generate permanent restaurant/menu QR codes and PNG/SVG downloads.
-5. Add an explicit unpublished/maintenance state without leaking drafts.
+- Published restaurant/menu resolution, accessible navigation, and QR are implemented.
+- Dynamic page metadata and Vercel production security headers are implemented.
+- Remote migrations, grants, and publication invariants are applied.
+- Complete a two-account tenant-isolation test against production.
+- Claim a permanent Vercel project and replace the temporary Auth URLs.
+- Add view/QR analytics after the production smoke test is accepted.
 
 ## Phase 6 — Commercial readiness
 

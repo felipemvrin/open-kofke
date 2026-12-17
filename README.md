@@ -43,5 +43,6 @@ Apply `supabase/migrations/202612160001_initial_schema.sql` to a development Sup
 - [Architecture](docs/architecture.md)
 - [Database and security model](docs/database.md)
 - [Delivery roadmap](docs/roadmap.md)
+- [Production readiness](docs/production.md)
 
 OPEN KOFKE — Digital menus, thoughtfully crafted.

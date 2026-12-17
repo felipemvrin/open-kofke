@@ -10,6 +10,7 @@
     "lint": "oxlint --deny-warnings .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "smoke:production": "node --env-file=.env.local scripts/smoke-production.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
