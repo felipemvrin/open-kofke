@@ -18,24 +18,38 @@ export function DashboardPage() {
   const client = getSupabaseClient()
   const [restaurantName, setRestaurantName] = useState<string | null>(client ? null : 'Tu espacio de trabajo')
   const [isLoading, setIsLoading] = useState(Boolean(client))
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     if (!client) return
 
     let restaurantQuery = client.from('restaurants').select('name').order('created_at').order('id').limit(1)
     if (restaurantId) restaurantQuery = restaurantQuery.eq('id', restaurantId)
-    void restaurantQuery.maybeSingle().then(({ data }) => {
+    void Promise.resolve(restaurantQuery.maybeSingle()).then(({ data, error }) => {
+      if (error) {
+        setLoadError(true)
+        setIsLoading(false)
+        return
+      }
+
       if (!data) {
         navigate('/app/onboarding', { replace: true })
         return
       }
       setRestaurantName(data.name)
       setIsLoading(false)
+    }).catch(() => {
+      setLoadError(true)
+      setIsLoading(false)
     })
   }, [client, navigate, restaurantId])
 
   if (isLoading) {
     return <main className="grid min-h-[60vh] place-items-center" aria-busy="true"><span className="size-7 animate-spin rounded-full border-2 border-ink/15 border-t-olive" aria-label="Cargando restaurante" /></main>
+  }
+
+  if (loadError) {
+    return <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14"><p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">No pudimos cargar tu restaurante. Inténtalo nuevamente más tarde.</p></main>
   }
 
   return (

@@ -6,7 +6,7 @@ export type AuthContextValue = {
   user: User | null
   isLoading: boolean
   isConfigured: boolean
-  signInWithEmail: (email: string, redirectPath: string) => Promise<void>
+  signInWithEmail: (email: string, redirectTo: string) => Promise<void>
   signOut: () => Promise<void>
 }
 

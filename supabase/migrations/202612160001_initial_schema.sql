@@ -390,7 +390,7 @@ create policy "Public can read published item dietary labels" on public.menu_ite
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('restaurant-media', 'restaurant-media', false, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
-on conflict (id) do nothing;
+on conflict (id) do update set public = false;
 
 create policy "Restaurant members can view restaurant media" on storage.objects for select using (
   bucket_id = 'restaurant-media'

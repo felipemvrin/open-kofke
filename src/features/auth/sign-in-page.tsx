@@ -12,7 +12,9 @@ function getRedirectPath(value: unknown) {
 
   try {
     const url = new URL(value, window.location.origin)
-    return url.origin === window.location.origin ? `${url.pathname}${url.search}${url.hash}` : '/app'
+    return url.origin === window.location.origin && (url.pathname === '/app' || url.pathname.startsWith('/app/'))
+      ? `${url.pathname}${url.search}${url.hash}`
+      : '/app'
   } catch {
     return '/app'
   }
