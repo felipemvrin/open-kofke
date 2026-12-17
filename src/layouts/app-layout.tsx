@@ -9,7 +9,7 @@ const navigation = [
   { label: 'Resumen', icon: LayoutDashboard, to: '/app' },
   { label: 'Restaurante', icon: Store, to: '/app/restaurant' },
   { label: 'Cartas', icon: MenuSquare, to: '/app/menus' },
-  { label: 'Plan y uso', icon: Settings, to: '/app/settings' },
+  { label: 'Configuración', icon: Settings, to: '/app/settings' },
 ]
 
 export function AppLayout() {

@@ -3,6 +3,7 @@ import { NotFoundPage } from '@/app/not-found-page'
 import { AuthShell } from '@/features/auth/auth-shell'
 import { ProtectedRoute } from '@/features/auth/protected-route'
 import { SignInPage } from '@/features/auth/sign-in-page'
+import { ComingSoonPage } from '@/features/dashboard/coming-soon-page'
 import { LandingPage } from '@/features/landing/landing-page'
 import { AppLayout } from '@/layouts/app-layout'
 import { SiteLayout } from '@/layouts/site-layout'
@@ -27,7 +28,7 @@ export const router = createBrowserRouter([
               { path: 'onboarding', lazy: async () => ({ Component: (await import('@/features/auth/onboarding-page')).OnboardingPage }) },
               { path: 'restaurant', lazy: async () => ({ Component: (await import('@/features/restaurant-settings/restaurant-settings-page')).RestaurantSettingsPage }) },
               { path: 'menus', lazy: async () => ({ Component: (await import('@/features/menu-editor/menu-editor-page')).MenuEditorPage }) },
-              { path: 'settings', lazy: async () => ({ Component: (await import('@/features/billing/billing-page')).BillingPage }) },
+              { path: 'settings', element: <ComingSoonPage /> },
             ],
           },
         ],
