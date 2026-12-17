@@ -55,5 +55,6 @@ npm run smoke:production
 - RLS protects every tenant table; `GRANT` only exposes rows admitted by those policies.
 - Anonymous users can read published rows but cannot create or update tenant data.
 - Publication invariants prevent an empty menu from becoming public and synchronize restaurant/menu state through database triggers.
+- Plan limits for restaurants, menus, and dishes are enforced in PostgreSQL before writes, independently of UI state.
 - Uploads are validated by MIME, size, bucket policy, and path-scoped restaurant permissions.
 - `vercel.json` includes anti-framing, MIME sniffing, referrer, permissions, and CSP headers.

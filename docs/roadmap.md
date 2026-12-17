@@ -1,52 +1,61 @@
-# Delivery roadmap
+# OPEN KOFKE delivery roadmap
 
-## Phase 1 — Foundation (implemented)
+## Completed
 
-- Vite, React, strict TypeScript, Tailwind CSS v4.
-- OPEN KOFKE typography, palette, responsive primitives, and public/workspace layouts.
-- Public, authentication, workspace, menu, and route-not-found contracts.
-- Lazy Supabase browser client and environment validation.
-- Core multi-tenant PostgreSQL migration with publication-aware RLS and storage policies.
-- Foundational test and quality scripts.
+### Phase 1 — Foundation
 
-## Phase 2 — Access and restaurant setup
+- React, strict TypeScript, Vite, Tailwind v4, Motion, and Supabase.
+- Feature-based architecture, design tokens, reusable UI, routing, and responsive layouts.
 
-1. Sign in with a Supabase magic link and recover the session.
-2. Create the first organization and restaurant in one transaction.
-3. Protect workspace routes and provide sign-out.
+### Phase 2 — Access and tenancy
 
-## Phase 3 — First publication (implemented)
+- Magic-link authentication, session recovery, protected routes, and sign-out.
+- Organization and restaurant onboarding in one secure transaction.
+- Role-aware RLS and strict tenant ownership boundaries.
 
-- Create the first menu, categories, and dishes with essential fields.
-- Control dish availability.
-- Preview and publish the restaurant menu transactionally.
-- Resolve only published menu data on the permanent public route.
-- Generate and download the permanent QR as SVG.
+### Phase 3 — First publication
 
-## Phase 4 — Restaurant and menu management (implemented)
+- Categories, dishes, prices, availability, preview, and publication.
+- Permanent restaurant URL and downloadable SVG QR.
+- Public menu resolves only published data.
 
-- Restaurant profile, contact data, colors, logo, and cover image.
-- Multiple menu creation, selection, rename, and deletion.
-- Category and dish CRUD with stable ordering controls.
-- Dish variants, availability, featured state, and dietary labels.
-- Safe item image upload and deletion with publication-aware access.
-- Empty, loading, error, and confirmation states with live public preview.
+### Phase 4 — Restaurant and menu management
 
-## Phase 5 — Production publication (in progress)
+- Restaurant profile, contact data, branding, logo, cover, and colors.
+- Multiple menus, category/dish CRUD, stable ordering, variants, and featured dishes.
+- Dietary labels, product imagery, safe upload rules, and complete public presentation.
 
-- Published restaurant/menu resolution, accessible navigation, and QR are implemented.
-- Dynamic page metadata and Vercel production security headers are implemented.
-- Remote migrations, grants, and publication invariants are applied.
-- Complete a two-account tenant-isolation test against production.
-- Claim a permanent Vercel project and replace the temporary Auth URLs.
-- View and QR analytics are collected anonymously and shown as 7-day aggregates.
-- Complete a two-account tenant-isolation test and claim a permanent Vercel project.
+### Phase 5 — Production readiness and privacy-first analytics
 
-## Phase 6 — Commercial readiness
+- Vercel SPA configuration and security headers.
+- Dynamic restaurant metadata and Open Graph fields.
+- Database grants, publication invariants, and safe Storage access.
+- Anonymous direct/QR analytics without IPs, cookies, or personal identifiers.
+- Seven-day dashboard aggregates and production smoke tests.
 
-- Plans, limits, and billing integration.
+## Current phase — Commercial readiness foundation
+
+1. Plan/subscription schema and database-enforced capacity limits are implemented.
+2. Workspace plan usage and provider-neutral upgrade states are implemented.
+3. Connect a billing provider and customer portal without coupling it to menu features.
+4. Add organization-level roles and invitations.
+5. Apply plan-aware analytics retention.
+
+## Next product phases
+
+- Stripe or equivalent billing and customer portal.
 - Custom domains and multiple branches.
-- Advanced themes and brand presets.
-- Translation, scheduling, promotions, PWA, and API integrations.
+- Scheduled/seasonal menus and promotions.
+- Multi-language menus and richer restaurant SEO.
+- Advanced theme presets and PWA installation.
+- Extended analytics after privacy and retention review.
 
-Each increment must ship with RLS checks, tests for critical business logic, and updated documentation. Product breadth must not outrun tenant safety or operational usability.
+## Permanent launch checklist
+
+- Claim a permanent Vercel project and configure production environment variables.
+- Replace temporary Supabase Auth URLs with the final domain.
+- Apply every pending migration and verify `supabase config diff --remote` is empty.
+- Complete a two-account tenant-isolation test against production.
+- Run `npm run check` and `npm run smoke:production` before each release.
+
+Each phase must preserve RLS, test critical business logic, and document externally visible changes.
