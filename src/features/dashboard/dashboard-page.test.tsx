@@ -7,5 +7,15 @@ describe('DashboardPage', () => {
     render(<DashboardPage />)
 
     expect(screen.getByText('Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Tres pasos para publicar' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Crea tu restaurante',
+      'Arma tu carta',
+      'Publica y comparte',
+    ])
+    expect(screen.getByText('Nombre, datos de contacto e identidad visual')).toBeInTheDocument()
+    expect(screen.getByText('Categorías, platos, precios y disponibilidad')).toBeInTheDocument()
+    expect(screen.getByText('Vista previa, URL permanente y código QR')).toBeInTheDocument()
+    expect(screen.getByText('01 — 03')).toBeInTheDocument()
   })
 })
