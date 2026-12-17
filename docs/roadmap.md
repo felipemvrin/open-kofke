@@ -9,13 +9,13 @@
 - Core multi-tenant PostgreSQL migration with publication-aware RLS and storage policies.
 - Foundational test and quality scripts.
 
-## Phase 2 — Authentication and tenancy
+## Phase 2 — Access and first publication
 
-1. Implement magic-link sign-in, callback handling, session provider, and sign-out.
-2. Create a first-organization/restaurant onboarding transaction.
-3. Add protected routing and active organization/restaurant state.
-4. Add policy tests for owner, admin, editor, viewer, outsider, and anonymous roles.
-5. Generate database types from the migrated Supabase schema.
+1. Sign in and create the first restaurant in one guided flow.
+2. Create categories and dishes with only the essential fields.
+3. Preview and publish the restaurant menu.
+
+After this flow works end to end, add role tests, generated database types, invitations, richer branding, and advanced menu controls.
 
 ## Phase 3 — Restaurant and menu management
 
