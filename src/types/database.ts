@@ -23,7 +23,7 @@ type OrganizationRow = {
   updated_at: string
 }
 
-type RestaurantRow = {
+export type RestaurantRow = {
   id: string
   organization_id: string
   name: string
@@ -40,18 +40,62 @@ type RestaurantRow = {
   published_at: string | null
 }
 
+export type MenuRow = {
+  id: string
+  restaurant_id: string
+  name: string
+  slug: string
+  description: string | null
+  position: number
+  is_published: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type MenuCategoryRow = {
+  id: string
+  menu_id: string
+  name: string
+  description: string | null
+  position: number
+  is_visible: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type MenuItemRow = {
+  id: string
+  category_id: string
+  name: string
+  description: string | null
+  status: 'draft' | 'available' | 'unavailable'
+  price: number | null
+  currency_code: string
+  position: number
+  is_featured: boolean
+  created_at: string
+  updated_at: string
+}
+
 export type Database = {
   public: {
     Tables: {
       profiles: { Row: ProfileRow; Insert: Partial<ProfileRow> & Pick<ProfileRow, 'id'>; Update: Partial<ProfileRow>; Relationships: [] }
       organizations: { Row: OrganizationRow; Insert: Partial<OrganizationRow> & Pick<OrganizationRow, 'name' | 'slug'>; Update: Partial<OrganizationRow>; Relationships: [] }
       restaurants: { Row: RestaurantRow; Insert: Partial<RestaurantRow> & Pick<RestaurantRow, 'organization_id' | 'name' | 'slug'>; Update: Partial<RestaurantRow>; Relationships: [] }
+      menus: { Row: MenuRow; Insert: Partial<MenuRow> & Pick<MenuRow, 'restaurant_id' | 'name' | 'slug'>; Update: Partial<MenuRow>; Relationships: [] }
+      menu_categories: { Row: MenuCategoryRow; Insert: Partial<MenuCategoryRow> & Pick<MenuCategoryRow, 'menu_id' | 'name'>; Update: Partial<MenuCategoryRow>; Relationships: [] }
+      menu_items: { Row: MenuItemRow; Insert: Partial<MenuItemRow> & Pick<MenuItemRow, 'category_id' | 'name'>; Update: Partial<MenuItemRow>; Relationships: [] }
     }
     Views: Record<string, never>
     Functions: {
       create_restaurant_with_owner: {
         Args: { target_restaurant_name: string; target_restaurant_slug: string }
         Returns: string
+      }
+      publish_restaurant_menu: {
+        Args: { target_menu_id: string; target_published: boolean }
+        Returns: undefined
       }
     }
     Enums: Record<string, never>

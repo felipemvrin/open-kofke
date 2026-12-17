@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
               { index: true, lazy: async () => ({ Component: (await import('@/features/dashboard/dashboard-page')).DashboardPage }) },
               { path: 'onboarding', lazy: async () => ({ Component: (await import('@/features/auth/onboarding-page')).OnboardingPage }) },
               { path: 'restaurant', element: <ComingSoonPage /> },
-              { path: 'menus', element: <ComingSoonPage /> },
+              { path: 'menus', lazy: async () => ({ Component: (await import('@/features/menu-editor/menu-editor-page')).MenuEditorPage }) },
               { path: 'settings', element: <ComingSoonPage /> },
             ],
           },
