@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card'
 
 export function QrPanel({ restaurantSlug, published }: { restaurantSlug: string; published: boolean }) {
   const [svg, setSvg] = useState('')
-  const publicUrl = `${window.location.origin}/r/${restaurantSlug}`
+  const publicUrl = `${window.location.origin}/r/${restaurantSlug}?source=qr`
 
   useEffect(() => {
     void QRCode.toString(publicUrl, {

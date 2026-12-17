@@ -41,8 +41,9 @@ Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Preview and Production 
 5. Add categories, dishes, variants, labels, and an image.
 6. Confirm drafts and unavailable dishes are absent from `/r/<slug>`.
 7. Publish, reload the public route, and validate the SVG QR.
-8. Unpublish and verify the public route returns the unavailable state.
-9. Run the automated checks:
+8. Confirm a direct public visit increases “Vistas” and a `?source=qr` visit increases “QR”.
+9. Unpublish and verify the public route returns the unavailable state.
+10. Run the automated checks:
 
 ```bash
 npm run check

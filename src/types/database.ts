@@ -118,6 +118,7 @@ export type Database = {
       product_images: { Row: ProductImageRow; Insert: Partial<ProductImageRow> & Pick<ProductImageRow, 'menu_item_id' | 'storage_path'>; Update: Partial<ProductImageRow>; Relationships: [] }
       dietary_labels: { Row: DietaryLabelRow; Insert: Partial<DietaryLabelRow> & Pick<DietaryLabelRow, 'restaurant_id' | 'name' | 'slug'>; Update: Partial<DietaryLabelRow>; Relationships: [] }
       menu_item_dietary_labels: { Row: { menu_item_id: string; dietary_label_id: string }; Insert: { menu_item_id: string; dietary_label_id: string }; Update: never; Relationships: [] }
+      menu_events: { Row: { id: string; restaurant_id: string; menu_id: string | null; event_type: 'menu_view' | 'qr_scan'; occurred_at: string; referrer_host: string | null; device_type: 'mobile' | 'tablet' | 'desktop' | 'unknown' }; Insert: never; Update: never; Relationships: [] }
     }
     Views: Record<string, never>
     Functions: {
@@ -127,6 +128,10 @@ export type Database = {
       }
       publish_restaurant_menu: {
         Args: { target_menu_id: string; target_published: boolean }
+        Returns: undefined
+      }
+      record_public_menu_event: {
+        Args: { target_restaurant_slug: string; target_menu_id: string | null; target_event_type: 'menu_view' | 'qr_scan'; target_device_type: 'mobile' | 'tablet' | 'desktop' | 'unknown'; target_referrer_host: string | null }
         Returns: undefined
       }
     }

@@ -39,7 +39,8 @@
 - Remote migrations, grants, and publication invariants are applied.
 - Complete a two-account tenant-isolation test against production.
 - Claim a permanent Vercel project and replace the temporary Auth URLs.
-- Add view/QR analytics after the production smoke test is accepted.
+- View and QR analytics are collected anonymously and shown as 7-day aggregates.
+- Complete a two-account tenant-isolation test and claim a permanent Vercel project.
 
 ## Phase 6 — Commercial readiness
 
