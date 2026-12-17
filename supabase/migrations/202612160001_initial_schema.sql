@@ -404,7 +404,7 @@ create policy "Public can view published restaurant media" on storage.objects fo
     join public.menu_categories c on c.id = i.category_id
     join public.menus m on m.id = c.menu_id
     join public.restaurants r on r.id = m.restaurant_id
-    where pi.storage_path = name
+    where pi.storage_path = storage.objects.name
       and i.status = 'available'
       and c.is_visible
       and m.is_published
