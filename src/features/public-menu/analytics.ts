@@ -17,19 +17,11 @@ export async function recordPublicMenuEvent(
   const client = getSupabaseClient()
   if (!client) return
 
-  let referrerHost: string | null = null
-  try {
-    referrerHost = document.referrer ? new URL(document.referrer).hostname : null
-  } catch {
-    referrerHost = null
-  }
-
   await client.rpc('record_public_menu_event', {
     target_restaurant_slug: restaurantSlug,
     target_menu_id: menuId,
     target_event_type: eventType,
     target_device_type: deviceType(),
-    target_referrer_host: referrerHost,
   })
 }
 
