@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { getPublishedRestaurant, type PublicRestaurant } from '@/features/menu-editor/menu-service'
+import { detectQrScan, recordPublicMenuEvent } from '@/features/public-menu/analytics'
 import { usePageMetadata } from '@/hooks/use-page-metadata'
 import { getSupabaseClient } from '@/lib/supabase/client'
 
@@ -32,6 +33,8 @@ export function PublicMenuPage() {
         setRestaurant(data)
         setActiveMenuId(data?.menus[0]?.id ?? null)
         if (!data) return
+        const eventType = detectQrScan() ? 'qr_scan' : 'menu_view'
+        void recordPublicMenuEvent(restaurantSlug, data.menus[0]?.id ?? null, eventType)
         const client = getSupabaseClient()
         if (!client) return
         const images = data.menus.flatMap((menu) => menu.menu_categories.flatMap((category) => category.menu_items.flatMap((item) => item.product_images)))
