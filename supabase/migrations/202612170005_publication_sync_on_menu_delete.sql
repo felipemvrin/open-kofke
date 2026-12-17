@@ -27,6 +27,8 @@ begin
 end;
 $$;
 
+drop trigger if exists sync_restaurant_after_menu_delete on public.menus;
+
 create trigger sync_restaurant_after_menu_delete
   after delete on public.menus
   for each row execute function public.sync_restaurant_publication_from_menu();
