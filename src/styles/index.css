@@ -81,6 +81,10 @@
     font-family: var(--font-display);
   }
 
+  .font-display.italic {
+    font-synthesis: style;
+  }
+
   .editorial-label {
     font-size: 0.68rem;
     font-weight: 700;
