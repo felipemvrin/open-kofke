@@ -30,11 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     isLoading,
     isConfigured: isSupabaseConfigured,
-    async signInWithEmail(email) {
+    async signInWithEmail(email, redirectTo) {
       if (!client) throw new Error('Supabase no está configurado.')
       const { error } = await client.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: `${window.location.origin}/app` },
+        options: { emailRedirectTo: `${window.location.origin}${redirectTo}` },
       })
       if (error) throw error
     },
