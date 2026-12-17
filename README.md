@@ -12,7 +12,7 @@ This repository contains the frontend foundation and the first Supabase schema:
 - Public site, staged sign-in, workspace shell, and permanent public menu routes.
 - Supabase browser integration, multi-tenant tables, RLS policies, and scoped media storage.
 
-The MVP includes Supabase magic-link authentication, protected workspace routes, transactional restaurant onboarding, essential menu/category/dish management, availability controls, public publication, and downloadable QR codes. Live use requires the Supabase migration and public environment credentials.
+The MVP includes Supabase magic-link authentication, protected workspace routes, transactional onboarding, restaurant branding, multiple menus, category/dish CRUD, variants, dietary labels, product imagery, public publication, and downloadable QR codes. Live use requires the Supabase migrations and public environment credentials.
 
 ## Local setup
 
