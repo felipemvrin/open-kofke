@@ -7,19 +7,30 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { useAuth } from '@/features/auth/use-auth'
 
+function getRedirectPath(value: unknown) {
+  if (typeof value !== 'string') return '/app'
+
+  try {
+    const url = new URL(value, window.location.origin)
+    return url.origin === window.location.origin && (url.pathname === '/app' || url.pathname.startsWith('/app/'))
+      ? `${url.pathname}${url.search}${url.hash}`
+      : '/app'
+  } catch {
+    return '/app'
+  }
+}
+
 export function SignInPage() {
   const { user, isConfigured, isLoading, signInWithEmail } = useAuth()
   const location = useLocation()
   const requestedPath = (location.state as { from?: unknown } | null)?.from
-  const returnTo = typeof requestedPath === 'string' && (requestedPath === '/app' || requestedPath.startsWith('/app/'))
-    ? requestedPath
-    : '/app'
+  const redirectPath = getRedirectPath(requestedPath)
   const [email, setEmail] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [isSent, setIsSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (user) return <Navigate to={returnTo} replace />
+  if (user) return <Navigate to={redirectPath} replace />
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -27,7 +38,7 @@ export function SignInPage() {
     setIsSending(true)
 
     try {
-      await signInWithEmail(email.trim(), returnTo)
+      await signInWithEmail(email.trim(), redirectPath)
       setIsSent(true)
     } catch {
       setError('No pudimos enviar el enlace. Revisa el correo e inténtalo nuevamente.')

@@ -6,6 +6,22 @@ import { DashboardPage } from './dashboard-page'
 
 vi.mock('@/lib/supabase/client', () => ({ getSupabaseClient: vi.fn(() => null) }))
 
+function createClient(result: { data: { name: string } | null; error: Error | null }) {
+  const query = {
+    order: vi.fn(() => query),
+    eq: vi.fn(() => query),
+    limit: vi.fn(() => query),
+    maybeSingle: vi.fn().mockResolvedValue(result),
+  }
+
+  return {
+    from: vi.fn(() => ({
+      select: vi.fn(() => query),
+    })),
+    query,
+  }
+}
+
 describe('DashboardPage', () => {
   afterEach(cleanup)
 
@@ -30,15 +46,7 @@ describe('DashboardPage', () => {
   })
 
   it('shows a lookup error instead of sending the user to onboarding', async () => {
-    const client = {
-      from: vi.fn(() => ({
-        select: vi.fn(() => ({
-          limit: vi.fn(() => ({
-            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: new Error('Request failed') }),
-          })),
-        })),
-      })),
-    }
+    const client = createClient({ data: null, error: new Error('Request failed') })
     vi.mocked(getSupabaseClient).mockReturnValue(client as unknown as ReturnType<typeof getSupabaseClient>)
 
     render(
@@ -55,15 +63,7 @@ describe('DashboardPage', () => {
   })
 
   it('sends the user to onboarding when the lookup succeeds without a restaurant', async () => {
-    const client = {
-      from: vi.fn(() => ({
-        select: vi.fn(() => ({
-          limit: vi.fn(() => ({
-            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
-          })),
-        })),
-      })),
-    }
+    const client = createClient({ data: null, error: null })
     vi.mocked(getSupabaseClient).mockReturnValue(client as unknown as ReturnType<typeof getSupabaseClient>)
 
     render(
@@ -76,5 +76,19 @@ describe('DashboardPage', () => {
     )
 
     expect(await screen.findByText('Onboarding')).toBeInTheDocument()
+  })
+
+  it('uses the selected restaurant from the workspace URL', async () => {
+    const client = createClient({ data: { name: 'Oliva' }, error: null })
+    vi.mocked(getSupabaseClient).mockReturnValue(client as unknown as ReturnType<typeof getSupabaseClient>)
+
+    render(
+      <MemoryRouter initialEntries={['/app?restaurant=restaurant-1']}>
+        <Routes><Route path="/app" element={<DashboardPage />} /></Routes>
+      </MemoryRouter>,
+    )
+
+    expect(await screen.findByRole('heading', { name: 'Oliva.' })).toBeInTheDocument()
+    expect(client.query.eq).toHaveBeenCalledWith('id', 'restaurant-1')
   })
 })

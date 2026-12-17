@@ -49,7 +49,7 @@ describe('SignInPage', () => {
     } satisfies AuthContextValue)
 
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/sign-in', state: { from: '/app/settings?tab=menu' } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/sign-in', state: { from: '/app/menus?restaurant=restaurant-1' } }]}>
         <SignInPage />
       </MemoryRouter>,
     )
@@ -57,6 +57,6 @@ describe('SignInPage', () => {
     await user.type(screen.getByLabelText(/correo de trabajo/i), 'owner@example.com')
     await user.click(screen.getByRole('button', { name: /continuar con correo/i }))
 
-    expect(signInWithEmail).toHaveBeenCalledWith('owner@example.com', '/app/settings?tab=menu')
+    expect(signInWithEmail).toHaveBeenCalledWith('owner@example.com', '/app/menus?restaurant=restaurant-1')
   })
 })
