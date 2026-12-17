@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { getRestaurantWorkspace } from '@/features/menu-editor/menu-service'
+import { imageExtension, validateRestaurantImage } from '@/lib/image-upload'
 import { getSupabaseClient } from '@/lib/supabase/client'
 import type { RestaurantRow } from '@/types/database'
 
@@ -26,11 +27,17 @@ export function RestaurantSettingsPage() {
   async function uploadImage(event: ChangeEvent<HTMLInputElement>, kind: 'logo' | 'cover') {
     const file = event.target.files?.[0]
     if (!file || !restaurant) return
+    const validationError = validateRestaurantImage(file)
+    if (validationError) {
+      setError(validationError)
+      event.target.value = ''
+      return
+    }
     const client = getSupabaseClient()
     if (!client) return
     setIsSaving(true)
     setError(null)
-    const extension = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
+    const extension = imageExtension(file)
     const path = `${restaurant.id}/${kind}-${Date.now()}.${extension}`
     const { error: uploadError } = await client.storage.from('restaurant-media').upload(path, file, { upsert: false, contentType: file.type })
     if (uploadError) {

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { getPublishedRestaurant, type PublicRestaurant } from '@/features/menu-editor/menu-service'
+import { usePageMetadata } from '@/hooks/use-page-metadata'
 import { getSupabaseClient } from '@/lib/supabase/client'
 
 const currency = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 })
@@ -16,6 +17,14 @@ export function PublicMenuPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({})
+
+  usePageMetadata({
+    title: restaurant?.name ?? 'Carta no disponible',
+    description: restaurant?.description || (restaurant ? `Carta digital de ${restaurant.name}.` : 'Esta carta todavía no está publicada.'),
+    imageUrl: imageUrls.cover ?? null,
+    path: `/r/${restaurantSlug}`,
+    noindex: !restaurant || isPreview,
+  })
 
   useEffect(() => {
     void getPublishedRestaurant(restaurantSlug, isPreview)
