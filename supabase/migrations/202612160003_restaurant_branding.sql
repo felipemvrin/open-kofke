@@ -11,6 +11,6 @@ create policy "Public can view published restaurant branding" on storage.objects
   and exists (
     select 1 from public.restaurants r
     where r.is_published
-      and (r.logo_path = name or r.cover_path = name)
+      and (r.logo_path = storage.objects.name or r.cover_path = storage.objects.name)
   )
 );
