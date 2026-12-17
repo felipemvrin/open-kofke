@@ -8,7 +8,7 @@ This repository contains the frontend foundation and the first Supabase schema:
 
 - React 19 + strict TypeScript + Vite.
 - Tailwind CSS v4 and shadcn-style reusable primitives.
-- Motion, Lucide, and locally bundled Cormorant Garamond / Manrope typography.
+- Motion, Lucide, and locally bundled Roboto Slab / Manrope typography.
 - Public site, staged sign-in, workspace shell, and permanent public menu routes.
 - Supabase browser integration, multi-tenant tables, RLS policies, and scoped media storage.
 
