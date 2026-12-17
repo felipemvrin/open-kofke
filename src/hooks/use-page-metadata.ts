@@ -20,6 +20,8 @@ function setMeta(property: string, content: string) {
 
 export function usePageMetadata({ title, description, imageUrl, path, noindex = false }: PageMetadata) {
   useEffect(() => {
+    const previousTitle = document.title
+    const previousRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content
     const fullTitle = `${title} · OPEN KOFKE`
     const canonicalUrl = `${window.location.origin}${path ?? window.location.pathname}`
     document.title = fullTitle
@@ -53,5 +55,13 @@ export function usePageMetadata({ title, description, imageUrl, path, noindex = 
     setMeta('og:type', 'restaurant.menu')
     setMeta('og:url', canonicalUrl)
     if (imageUrl) setMeta('og:image', imageUrl)
+    else document.head.querySelector('meta[property="og:image"]')?.remove()
+
+    return () => {
+      document.title = previousTitle
+      if (previousRobots !== undefined && robots) robots.content = previousRobots
+      else robots.remove()
+      document.head.querySelector('meta[property="og:image"]')?.remove()
+    }
   }, [description, imageUrl, noindex, path, title])
 }
