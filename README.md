@@ -12,7 +12,7 @@ This repository contains the frontend foundation and the first Supabase schema:
 - Public site, staged sign-in, workspace shell, and permanent public menu routes.
 - Supabase browser integration, multi-tenant tables, RLS policies, and scoped media storage.
 
-Authentication and CRUD workflows are intentionally reserved for the next MVP increment; the included screens establish the routing and design contracts without exposing fake production behavior.
+The foundation includes Supabase magic-link authentication, protected workspace routes, sign-out, and transactional creation of the first organization and restaurant. Live use requires the Supabase migration and public environment credentials.
 
 ## Local setup
 

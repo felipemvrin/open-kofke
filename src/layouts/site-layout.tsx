@@ -16,7 +16,7 @@ export function SiteLayout() {
           <div className="hidden items-center gap-8 md:flex">
             <a className="text-sm font-medium text-ink/65 transition hover:text-ink" href="#experience">Experiencia</a>
             <a className="text-sm font-medium text-ink/65 transition hover:text-ink" href="#workflow">Para restaurantes</a>
-            <Link to="/sign-in" className="text-sm font-semibold text-ink">Iniciar sesión</Link>
+            <Link to="/sign-in" className="text-sm font-semibold text-ink">Ingresar</Link>
             <Link to="/app" className={cn(buttonVariants({ size: 'sm' }))}>Abre tu espacio de trabajo</Link>
           </div>
           <Link to="/app" className="inline-flex size-10 items-center justify-center rounded-full border border-ink/15 md:hidden" aria-label="Abrir espacio de trabajo">
