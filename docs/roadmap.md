@@ -23,13 +23,14 @@
 - Resolve only published menu data on the permanent public route.
 - Generate and download the permanent QR as SVG.
 
-## Phase 4 — Restaurant and menu management
+## Phase 4 — Restaurant and menu management (implemented)
 
-1. Restaurant profile and branding forms.
-2. Menu and category CRUD with stable ordering.
-3. Dish CRUD, variants, availability, featured state, and dietary labels.
-4. Safe image upload, deletion, alt text, and responsive transforms.
-5. Optimistic interaction, empty/error/loading states, and live preview.
+- Restaurant profile, contact data, colors, logo, and cover image.
+- Multiple menu creation, selection, rename, and deletion.
+- Category and dish CRUD with stable ordering controls.
+- Dish variants, availability, featured state, and dietary labels.
+- Safe item image upload and deletion with publication-aware access.
+- Empty, loading, error, and confirmation states with live public preview.
 
 ## Phase 5 — Public publication
 
