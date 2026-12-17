@@ -1,6 +1,6 @@
 import { LayoutDashboard, LogOut, MenuSquare, Settings, Store } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Wordmark } from '@/components/brand/wordmark'
 import { useAuth } from '@/features/auth/use-auth'
 import { cn } from '@/lib/cn'
@@ -15,6 +15,8 @@ const navigation = [
 export function AppLayout() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const restaurantId = new URLSearchParams(location.search).get('restaurant')
   const [signOutError, setSignOutError] = useState(false)
 
   async function handleSignOut() {
@@ -35,7 +37,7 @@ export function AppLayout() {
           {navigation.map(({ label, icon: Icon, to }) => (
             <NavLink
               key={to}
-              to={to}
+              to={restaurantId ? `${to}?restaurant=${encodeURIComponent(restaurantId)}` : to}
               end={to === '/app'}
               className={({ isActive }) =>
                 cn(
