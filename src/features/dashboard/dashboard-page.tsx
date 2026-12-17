@@ -1,12 +1,11 @@
-import { ArrowUpRight, Image, MenuSquare, QrCode, Store } from 'lucide-react'
+import { ArrowUpRight, MenuSquare, QrCode, Store } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
 const setupSteps = [
-  { icon: Store, title: 'Perfil del restaurante', detail: 'Identidad, contacto e información de apertura' },
-  { icon: MenuSquare, title: 'Primera carta', detail: 'Categorías, platos, precios y disponibilidad' },
-  { icon: Image, title: 'Identidad visual', detail: 'Logo, colores, imagen de portada y tipografía' },
-  { icon: QrCode, title: 'Publica y comparte', detail: 'URL permanente de la carta y código QR descargable' },
+  { icon: Store, title: 'Crea tu restaurante', detail: 'Nombre, datos de contacto e identidad visual' },
+  { icon: MenuSquare, title: 'Arma tu carta', detail: 'Categorías, platos, precios y disponibilidad' },
+  { icon: QrCode, title: 'Publica y comparte', detail: 'Vista previa, URL permanente y código QR' },
 ]
 
 export function DashboardPage() {
@@ -18,14 +17,14 @@ export function DashboardPage() {
           <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Tu espacio de trabajo.</h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.</p>
         </div>
-        <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: autenticación <ArrowUpRight className="size-4" aria-hidden="true" /></span>
+        <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: inicia sesión y crea tu restaurante <ArrowUpRight className="size-4" aria-hidden="true" /></span>
       </div>
       <section aria-labelledby="setup-title" className="mt-12">
         <div className="flex items-center justify-between">
-          <h2 id="setup-title" className="font-display text-3xl">Ruta de entrega del MVP</h2>
-          <span className="editorial-label text-ink/40">01 — 04</span>
+          <h2 id="setup-title" className="font-display text-3xl">Tres pasos para publicar</h2>
+          <span className="editorial-label text-ink/40">01 — 03</span>
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {setupSteps.map(({ icon: Icon, title, detail }, index) => (
             <Card key={title} className="group p-6 transition hover:-translate-y-0.5 hover:border-olive/35">
               <div className="flex items-start justify-between">

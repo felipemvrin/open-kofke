@@ -1,7 +1,3 @@
-@import '@fontsource/cormorant-garamond/latin-400.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-400-italic.css';
 @import 'tailwindcss';
 
 @font-face {
@@ -12,9 +8,17 @@
   src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
 }
 
+@font-face {
+  font-family: 'Roboto Slab Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/roboto-slab/files/roboto-slab-latin-wght-normal.woff2') format('woff2-variations');
+}
+
 @theme {
   --font-sans: 'Manrope Variable', 'Avenir Next', sans-serif;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Roboto Slab Variable', Rockwell, 'Roboto Slab', Georgia, serif;
 
   --color-ivory: #f5f1e8;
   --color-paper: #fbfaf7;
