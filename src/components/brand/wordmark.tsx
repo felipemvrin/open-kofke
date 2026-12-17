@@ -10,7 +10,7 @@ export function Wordmark({ className, inverted = false }: WordmarkProps) {
   return (
     <Link
       to="/"
-      aria-label="Open Kofke home"
+      aria-label="Inicio de Open Kofke"
       className={cn('inline-flex items-center gap-3 font-semibold tracking-[-0.03em]', inverted && 'text-ivory', className)}
     >
       <span className="grid size-8 place-items-center rounded-full border border-current/30 font-display text-lg italic" aria-hidden="true">

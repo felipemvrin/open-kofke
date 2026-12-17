@@ -3,10 +3,10 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
 const setupSteps = [
-  { icon: Store, title: 'Restaurant profile', detail: 'Identity, contact, and opening information' },
-  { icon: MenuSquare, title: 'First menu', detail: 'Categories, dishes, pricing, and availability' },
-  { icon: Image, title: 'Visual identity', detail: 'Logo, colors, cover image, and typography' },
-  { icon: QrCode, title: 'Publish & share', detail: 'Permanent menu URL and downloadable QR code' },
+  { icon: Store, title: 'Perfil del restaurante', detail: 'Identidad, contacto e información de apertura' },
+  { icon: MenuSquare, title: 'Primera carta', detail: 'Categorías, platos, precios y disponibilidad' },
+  { icon: Image, title: 'Identidad visual', detail: 'Logo, colores, imagen de portada y tipografía' },
+  { icon: QrCode, title: 'Publica y comparte', detail: 'URL permanente de la carta y código QR descargable' },
 ]
 
 export function DashboardPage() {
@@ -14,15 +14,15 @@ export function DashboardPage() {
     <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <Badge>Foundation ready</Badge>
-          <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Your workspace.</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">A clean starting point for a fast, secure, multi-tenant restaurant platform.</p>
+          <Badge>Base lista</Badge>
+          <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Tu espacio de trabajo.</h1>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.</p>
         </div>
-        <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Next: authentication <ArrowUpRight className="size-4" aria-hidden="true" /></span>
+        <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: autenticación <ArrowUpRight className="size-4" aria-hidden="true" /></span>
       </div>
       <section aria-labelledby="setup-title" className="mt-12">
         <div className="flex items-center justify-between">
-          <h2 id="setup-title" className="font-display text-3xl">MVP delivery path</h2>
+          <h2 id="setup-title" className="font-display text-3xl">Ruta de entrega del MVP</h2>
           <span className="editorial-label text-ink/40">01 — 04</span>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
