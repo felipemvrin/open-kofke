@@ -5,7 +5,6 @@ import { ProtectedRoute } from '@/features/auth/protected-route'
 import { SignInPage } from '@/features/auth/sign-in-page'
 import { ComingSoonPage } from '@/features/dashboard/coming-soon-page'
 import { LandingPage } from '@/features/landing/landing-page'
-import { PublicMenuPage } from '@/features/public-menu/public-menu-page'
 import { AppLayout } from '@/layouts/app-layout'
 import { SiteLayout } from '@/layouts/site-layout'
 
@@ -36,6 +35,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  { path: '/r/:restaurantSlug', element: <PublicMenuPage /> },
+  { path: '/r/:restaurantSlug', lazy: async () => ({ Component: (await import('@/features/public-menu/public-menu-page')).PublicMenuPage }) },
   { path: '*', element: <NotFoundPage /> },
 ])

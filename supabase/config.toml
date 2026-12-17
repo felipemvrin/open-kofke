@@ -3,13 +3,17 @@ project_id = "open-kofke"
 [api]
 enabled = true
 port = 54321
-schemas = ["public"]
+schemas = ["public", "graphql_public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
 port = 54322
-major_version = 15
+major_version = 17
+
+[db.pooler]
+default_pool_size = 15
+max_client_conn = 200
 
 [studio]
 enabled = true
@@ -17,13 +21,33 @@ port = 54323
 
 [storage]
 enabled = true
-file_size_limit = "10MiB"
+file_size_limit = "50MiB"
+
+[storage.vector]
+enabled = false
 
 [auth]
 enabled = true
-site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173"]
+site_url = "https://zippy-fluorine-bz9fwuw.tmp.now"
+additional_redirect_urls = [
+  "http://localhost:5173",
+  "http://localhost:5173/app",
+  "https://zippy-fluorine-bz9fwuw.tmp.now",
+  "https://zippy-fluorine-bz9fwuw.tmp.now/app"
+]
 enable_signup = true
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.sms]
+enable_confirmations = true
 
 [analytics]
 enabled = false

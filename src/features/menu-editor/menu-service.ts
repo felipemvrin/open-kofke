@@ -1,3 +1,4 @@
+import { validateRestaurantImage } from '@/lib/image-upload'
 import { getSupabaseClient } from '@/lib/supabase/client'
 import type { DietaryLabelRow, MenuCategoryRow, MenuItemRow, MenuRow, ProductImageRow, ProductVariantRow, RestaurantRow } from '@/types/database'
 
@@ -182,6 +183,8 @@ export async function updateItemOrder(items: { id: string; position: number }[])
 }
 
 export async function uploadProductImage(restaurantId: string, itemId: string, file: File) {
+  const validationError = validateRestaurantImage(file)
+  if (validationError) throw new Error(validationError)
   const client = clientOrThrow()
   const extension = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
   const path = `${restaurantId}/items/${itemId}-${Date.now()}.${extension}`
