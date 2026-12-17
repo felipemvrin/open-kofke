@@ -15,15 +15,15 @@
 2. Create the first organization and restaurant in one transaction.
 3. Protect workspace routes and provide sign-out.
 
-## Phase 3 — First publication
+## Phase 3 — First publication (implemented)
 
-1. Create the first menu, category, and dish with essential fields.
-2. Preview and publish the restaurant menu.
-3. Generate its permanent QR link.
+- Create the first menu, categories, and dishes with essential fields.
+- Control dish availability.
+- Preview and publish the restaurant menu transactionally.
+- Resolve only published menu data on the permanent public route.
+- Generate and download the permanent QR as SVG.
 
-After this flow works end to end, add invitations, role tests, richer branding, image uploads, and advanced menu controls.
-
-## Phase 3 — Restaurant and menu management
+## Phase 4 — Restaurant and menu management
 
 1. Restaurant profile and branding forms.
 2. Menu and category CRUD with stable ordering.
@@ -31,7 +31,7 @@ After this flow works end to end, add invitations, role tests, richer branding, 
 4. Safe image upload, deletion, alt text, and responsive transforms.
 5. Optimistic interaction, empty/error/loading states, and live preview.
 
-## Phase 4 — Public publication
+## Phase 5 — Public publication
 
 1. Resolve published restaurant/menu data through the permanent slug route.
 2. Build accessible mobile-first category navigation and dish cards.
@@ -39,7 +39,7 @@ After this flow works end to end, add invitations, role tests, richer branding, 
 4. Generate permanent restaurant/menu QR codes and PNG/SVG downloads.
 5. Add an explicit unpublished/maintenance state without leaking drafts.
 
-## Phase 5 — Commercial readiness
+## Phase 6 — Commercial readiness
 
 - Plans, limits, and billing integration.
 - Custom domains and multiple branches.
