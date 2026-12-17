@@ -1,6 +1,9 @@
 import { ArrowUpRight, MenuSquare, QrCode, Store } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
+import { getSupabaseClient } from '@/lib/supabase/client'
 
 const setupSteps = [
   { icon: Store, title: 'Crea tu restaurante', detail: 'Nombre, datos de contacto e identidad visual' },
@@ -9,12 +12,48 @@ const setupSteps = [
 ]
 
 export function DashboardPage() {
+  const navigate = useNavigate()
+  const client = getSupabaseClient()
+  const [restaurantName, setRestaurantName] = useState<string | null>(client ? null : 'Tu espacio de trabajo')
+  const [isLoading, setIsLoading] = useState(Boolean(client))
+  const [loadError, setLoadError] = useState(false)
+
+  useEffect(() => {
+    if (!client) return
+
+    void Promise.resolve(client.from('restaurants').select('name').limit(1).maybeSingle()).then(({ data, error }) => {
+      if (error) {
+        setLoadError(true)
+        setIsLoading(false)
+        return
+      }
+
+      if (!data) {
+        navigate('/app/onboarding', { replace: true })
+        return
+      }
+      setRestaurantName(data.name)
+      setIsLoading(false)
+    }).catch(() => {
+      setLoadError(true)
+      setIsLoading(false)
+    })
+  }, [client, navigate])
+
+  if (isLoading) {
+    return <main className="grid min-h-[60vh] place-items-center" aria-busy="true"><span className="size-7 animate-spin rounded-full border-2 border-ink/15 border-t-olive" aria-label="Cargando restaurante" /></main>
+  }
+
+  if (loadError) {
+    return <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14"><p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">No pudimos cargar tu restaurante. Inténtalo nuevamente más tarde.</p></main>
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <Badge>Base lista</Badge>
-          <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Tu espacio de trabajo.</h1>
+          <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">{restaurantName}.</h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.</p>
         </div>
         <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: inicia sesión y crea tu restaurante <ArrowUpRight className="size-4" aria-hidden="true" /></span>
