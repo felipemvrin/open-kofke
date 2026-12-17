@@ -11,11 +11,13 @@ export type PublicCategory = MenuCategoryRow & { menu_items: MenuItemRow[] }
 export type PublicRestaurant = RestaurantRow & { menus: (MenuRow & { menu_categories: PublicCategory[] })[] }
 export type MenuEditorData = { restaurant: RestaurantRow; menu: MenuRow; categories: (MenuCategoryRow & { items: MenuItemRow[] })[] }
 
-export async function getRestaurantWorkspace(): Promise<MenuEditorData | null> {
+export async function getRestaurantWorkspace(restaurantId?: string): Promise<MenuEditorData | null> {
   const client = clientOrThrow()
-  const { data: restaurant, error: restaurantError } = await client
-    .from('restaurants')
-    .select('*')
+  let restaurantQuery = client.from('restaurants').select('*')
+  if (restaurantId) restaurantQuery = restaurantQuery.eq('id', restaurantId)
+  const { data: restaurant, error: restaurantError } = await restaurantQuery
+    .order('created_at')
+    .order('id')
     .limit(1)
     .maybeSingle()
   if (restaurantError) throw restaurantError
@@ -94,16 +96,20 @@ export async function publishRestaurant(menuId: string, published: boolean) {
   if (error) throw error
 }
 
-export async function getPublishedRestaurant(slug: string): Promise<PublicRestaurant | null> {
+export async function getPublishedRestaurant(slug: string, preview = false): Promise<PublicRestaurant | null> {
   const client = clientOrThrow()
-  const { data, error } = await client
+  let restaurantQuery = client
     .from('restaurants')
     .select('*, menus!inner(*, menu_categories!inner(*, menu_items(*)))')
     .eq('slug', slug)
-    .eq('is_published', true)
-    .eq('menus.is_published', true)
-    .eq('menus.menu_categories.is_visible', true)
-    .eq('menus.menu_categories.menu_items.status', 'available')
+  if (!preview) {
+    restaurantQuery = restaurantQuery
+      .eq('is_published', true)
+      .eq('menus.is_published', true)
+      .eq('menus.menu_categories.is_visible', true)
+      .eq('menus.menu_categories.menu_items.status', 'available')
+  }
+  const { data, error } = await restaurantQuery
     .order('position', { referencedTable: 'menus' })
     .order('position', { referencedTable: 'menus.menu_categories' })
     .order('position', { referencedTable: 'menus.menu_categories.menu_items' })
