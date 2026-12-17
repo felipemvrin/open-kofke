@@ -270,6 +270,49 @@ $$;
 revoke all on function public.create_organization_with_owner(text, text) from public;
 grant execute on function public.create_organization_with_owner(text, text) to authenticated;
 
+create or replace function public.create_restaurant_with_owner(target_restaurant_name text, target_restaurant_slug text)
+returns uuid
+language plpgsql
+security definer set search_path = ''
+as $$
+declare
+  new_organization_id uuid;
+  new_restaurant_id uuid;
+  current_user_id uuid := auth.uid();
+begin
+  if current_user_id is null then
+    raise exception 'Authentication required';
+  end if;
+
+  if char_length(trim(target_restaurant_name)) not between 2 and 120 then
+    raise exception 'Restaurant name must contain between 2 and 120 characters';
+  end if;
+
+  if target_restaurant_slug !~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' then
+    raise exception 'Invalid restaurant slug';
+  end if;
+
+  insert into public.organizations (name, slug)
+  values (trim(target_restaurant_name), target_restaurant_slug)
+  returning id into new_organization_id;
+
+  insert into public.organization_memberships (organization_id, user_id, role)
+  values (new_organization_id, current_user_id, 'owner');
+
+  insert into public.restaurants (organization_id, name, slug)
+  values (new_organization_id, trim(target_restaurant_name), target_restaurant_slug)
+  returning id into new_restaurant_id;
+
+  insert into public.restaurant_memberships (restaurant_id, user_id, role)
+  values (new_restaurant_id, current_user_id, 'owner');
+
+  return new_restaurant_id;
+end;
+$$;
+
+revoke all on function public.create_restaurant_with_owner(text, text) from public;
+grant execute on function public.create_restaurant_with_owner(text, text) to authenticated;
+
 create policy "Users can read own profile" on public.profiles for select using (id = auth.uid());
 create policy "Users can update own profile" on public.profiles for update using (id = auth.uid()) with check (id = auth.uid());
 
@@ -346,7 +389,7 @@ create policy "Public can read published item dietary labels" on public.menu_ite
 );
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('restaurant-media', 'restaurant-media', true, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+values ('restaurant-media', 'restaurant-media', false, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
 on conflict (id) do nothing;
 
 create policy "Restaurant members can view restaurant media" on storage.objects for select using (
