@@ -11,7 +11,7 @@ describe('LandingPage', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: /a better way to present your menu/i })).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: /open your workspace/i })[0]).toHaveAttribute('href', '/app')
+    expect(screen.getByRole('heading', { level: 1, name: /una mejor forma de presentar tu carta/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /abre tu espacio de trabajo/i })[0]).toHaveAttribute('href', '/app')
   })
 })

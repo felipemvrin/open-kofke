@@ -4,10 +4,10 @@ import { Wordmark } from '@/components/brand/wordmark'
 import { cn } from '@/lib/cn'
 
 const navigation = [
-  { label: 'Overview', icon: LayoutDashboard, to: '/app' },
-  { label: 'Restaurant', icon: Store, to: '/app/restaurant' },
-  { label: 'Menus', icon: MenuSquare, to: '/app/menus' },
-  { label: 'Settings', icon: Settings, to: '/app/settings' },
+  { label: 'Resumen', icon: LayoutDashboard, to: '/app' },
+  { label: 'Restaurante', icon: Store, to: '/app/restaurant' },
+  { label: 'Cartas', icon: MenuSquare, to: '/app/menus' },
+  { label: 'Configuración', icon: Settings, to: '/app/settings' },
 ]
 
 export function AppLayout() {
@@ -15,7 +15,7 @@ export function AppLayout() {
     <div className="grid min-h-screen bg-paper text-ink lg:grid-cols-[250px_1fr]">
       <aside className="hidden border-r border-ink/10 bg-ivory px-5 py-7 lg:flex lg:flex-col">
         <Wordmark className="px-2" />
-        <nav aria-label="Workspace navigation" className="mt-12 space-y-1">
+        <nav aria-label="Navegación del espacio de trabajo" className="mt-12 space-y-1">
           {navigation.map(({ label, icon: Icon, to }) => (
             <NavLink
               key={to}
@@ -34,15 +34,15 @@ export function AppLayout() {
           ))}
         </nav>
         <div className="mt-auto rounded-2xl bg-ink p-4 text-white">
-          <p className="font-display text-xl">Your menu, your way.</p>
-          <p className="mt-1 text-xs leading-5 text-white/55">Workspace foundation ready for authentication and tenant data.</p>
+          <p className="font-display text-xl">Tu carta, a tu manera.</p>
+          <p className="mt-1 text-xs leading-5 text-white/55">Espacio preparado para la autenticación y los datos de tu restaurante.</p>
         </div>
       </aside>
       <div className="min-w-0">
         <header className="flex h-16 items-center justify-between border-b border-ink/10 bg-paper px-5 sm:px-8">
           <div className="lg:hidden"><Wordmark /></div>
-          <p className="hidden text-sm text-ink/50 lg:block">Restaurant workspace</p>
-          <button type="button" className="grid size-9 place-items-center rounded-full border border-ink/10" aria-label="Notifications">
+          <p className="hidden text-sm text-ink/50 lg:block">Espacio del restaurante</p>
+          <button type="button" className="grid size-9 place-items-center rounded-full border border-ink/10" aria-label="Notificaciones">
             <Bell className="size-4" aria-hidden="true" />
           </button>
         </header>
