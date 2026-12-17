@@ -1,6 +1,6 @@
 import { ArrowUpRight, MenuSquare, QrCode, Store } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { getSupabaseClient } from '@/lib/supabase/client'
@@ -13,6 +13,8 @@ const setupSteps = [
 
 export function DashboardPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const restaurantId = searchParams.get('restaurant')
   const client = getSupabaseClient()
   const [restaurantName, setRestaurantName] = useState<string | null>(client ? null : 'Tu espacio de trabajo')
   const [isLoading, setIsLoading] = useState(Boolean(client))
@@ -20,7 +22,9 @@ export function DashboardPage() {
   useEffect(() => {
     if (!client) return
 
-    void client.from('restaurants').select('name').limit(1).maybeSingle().then(({ data }) => {
+    let restaurantQuery = client.from('restaurants').select('name').order('created_at').order('id').limit(1)
+    if (restaurantId) restaurantQuery = restaurantQuery.eq('id', restaurantId)
+    void restaurantQuery.maybeSingle().then(({ data }) => {
       if (!data) {
         navigate('/app/onboarding', { replace: true })
         return
@@ -28,7 +32,7 @@ export function DashboardPage() {
       setRestaurantName(data.name)
       setIsLoading(false)
     })
-  }, [client, navigate])
+  }, [client, navigate, restaurantId])
 
   if (isLoading) {
     return <main className="grid min-h-[60vh] place-items-center" aria-busy="true"><span className="size-7 animate-spin rounded-full border-2 border-ink/15 border-t-olive" aria-label="Cargando restaurante" /></main>

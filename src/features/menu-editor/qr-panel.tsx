@@ -24,7 +24,7 @@ export function QrPanel({ restaurantSlug, published }: { restaurantSlug: string;
     anchor.href = url
     anchor.download = `${restaurantSlug}-open-kofke-qr.svg`
     anchor.click()
-    URL.revokeObjectURL(url)
+    window.setTimeout(() => URL.revokeObjectURL(url), 0)
   }
 
   return (

@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Eye, Plus, Send } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -12,6 +12,8 @@ const currency = new Intl.NumberFormat('es-CL', { style: 'currency', currency: '
 
 export function MenuEditorPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const restaurantId = searchParams.get('restaurant')
   const [data, setData] = useState<MenuEditorData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -19,7 +21,7 @@ export function MenuEditorPage() {
   const [isPublishing, setIsPublishing] = useState(false)
 
   useEffect(() => {
-    void getRestaurantWorkspace()
+    void getRestaurantWorkspace(restaurantId ?? undefined)
       .then((result) => {
         if (!result) {
           navigate('/app/onboarding', { replace: true })
@@ -29,14 +31,14 @@ export function MenuEditorPage() {
       })
       .catch(() => setError('No pudimos cargar tu carta. Intenta nuevamente.'))
       .finally(() => setIsLoading(false))
-  }, [navigate])
+  }, [navigate, restaurantId])
 
   async function handleCategory(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!data) return
     try {
       const category = await createCategory(data.menu.id, categoryName.trim(), data.categories.length)
-      setData({ ...data, categories: [...data.categories, category] })
+      setData((current) => current ? { ...current, categories: [...current.categories, category] } : current)
       setCategoryName('')
       setError(null)
     } catch {
@@ -51,7 +53,7 @@ export function MenuEditorPage() {
     try {
       const published = !data.restaurant.is_published
       await publishRestaurant(data.menu.id, published)
-      setData({ ...data, restaurant: { ...data.restaurant, is_published: published }, menu: { ...data.menu, is_published: published } })
+      setData((current) => current ? { ...current, restaurant: { ...current.restaurant, is_published: published }, menu: { ...current.menu, is_published: published } } : current)
     } catch {
       setError('No pudimos cambiar el estado de publicación.')
     } finally {
@@ -72,7 +74,7 @@ export function MenuEditorPage() {
           <p className="mt-3 text-sm text-ink/50">{data.categories.length} categorías · {data.categories.reduce((total, category) => total + category.items.length, 0)} platos</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to={`/r/${data.restaurant.slug}`} target="_blank" className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-sm font-semibold"><Eye className="size-4" aria-hidden="true" /> Vista previa</Link>
+          <Link to={`/r/${data.restaurant.slug}?preview=true`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-sm font-semibold"><Eye className="size-4" aria-hidden="true" /> Vista previa</Link>
           <Button onClick={() => void handlePublish()} disabled={isPublishing || data.categories.every((category) => category.items.length === 0)}><Send className="size-4" aria-hidden="true" /> {isPublishing ? 'Guardando…' : data.restaurant.is_published ? 'Despublicar' : 'Publicar carta'}</Button>
         </div>
       </div>
@@ -87,9 +89,9 @@ export function MenuEditorPage() {
             </Card>
           )}
           {data.categories.map((category) => (
-            <CategoryCard key={category.id} category={category} onItemAdded={(item) => setData({ ...data, categories: data.categories.map((current) => current.id === category.id ? { ...current, items: [...current.items, item] } : current) })} onAvailability={(itemId, status) => {
+            <CategoryCard key={category.id} category={category} onItemAdded={(item) => setData((current) => current ? { ...current, categories: current.categories.map((categoryData) => categoryData.id === category.id ? { ...categoryData, items: [...categoryData.items, item] } : categoryData) } : current)} onAvailability={(itemId, status) => {
               void updateItemAvailability(itemId, status)
-                .then(() => setData({ ...data, categories: data.categories.map((current) => ({ ...current, items: current.items.map((item) => item.id === itemId ? { ...item, status } : item) })) }))
+                .then(() => setData((current) => current ? { ...current, categories: current.categories.map((categoryData) => ({ ...categoryData, items: categoryData.items.map((item) => item.id === itemId ? { ...item, status } : item) })) } : current))
                 .catch(() => setError('No pudimos actualizar la disponibilidad.'))
             }} />
           ))}

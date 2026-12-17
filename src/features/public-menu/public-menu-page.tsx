@@ -1,22 +1,25 @@
 import { ArrowLeft, MapPin } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Badge } from '@/components/ui/badge'
 import { getPublishedRestaurant, type PublicRestaurant } from '@/features/menu-editor/menu-service'
 
 const currency = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 })
 
 export function PublicMenuPage() {
   const { restaurantSlug = '' } = useParams()
+  const [searchParams] = useSearchParams()
+  const isPreview = searchParams.get('preview') === 'true'
   const [restaurant, setRestaurant] = useState<PublicRestaurant | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
 
   useEffect(() => {
-    void getPublishedRestaurant(restaurantSlug)
+    void getPublishedRestaurant(restaurantSlug, isPreview)
       .then(setRestaurant)
       .catch(() => setHasError(true))
       .finally(() => setIsLoading(false))
-  }, [restaurantSlug])
+  }, [restaurantSlug, isPreview])
 
   if (isLoading) return <main className="grid min-h-screen place-items-center bg-[#f7f2e7]" aria-busy="true"><span className="size-7 animate-spin rounded-full border-2 border-ink/15 border-t-olive" aria-label="Cargando carta" /></main>
   if (hasError) return <UnavailableMenu />
@@ -29,7 +32,7 @@ export function PublicMenuPage() {
       <header className="sticky top-0 z-20 border-b border-black/10 bg-[#f7f2e7]/90 px-5 py-5 backdrop-blur-xl sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em]"><ArrowLeft className="size-4" aria-hidden="true" /> Open Kofke</Link>
-          <span className="font-display text-xl">{restaurant.name}</span>
+          <div className="flex items-center gap-3">{isPreview && <Badge>Vista previa</Badge>}<span className="font-display text-xl">{restaurant.name}</span></div>
         </div>
       </header>
       <section className="mx-auto max-w-5xl px-5 pb-16 pt-14 sm:py-20">
