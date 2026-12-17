@@ -1,8 +1,9 @@
-import { ArrowUpRight, MenuSquare, QrCode, Store } from 'lucide-react'
+import { ArrowUpRight, Eye, MenuSquare, QrCode, Smartphone, Store } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { getRestaurantAnalytics, type AnalyticsSummary } from '@/features/dashboard/analytics-service'
 import { getSupabaseClient } from '@/lib/supabase/client'
 
 const setupSteps = [
@@ -19,11 +20,12 @@ export function DashboardPage() {
   const [restaurantName, setRestaurantName] = useState<string | null>(client ? null : 'Tu espacio de trabajo')
   const [isLoading, setIsLoading] = useState(Boolean(client))
   const [loadError, setLoadError] = useState(false)
+  const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null)
 
   useEffect(() => {
     if (!client) return
 
-    let restaurantQuery = client.from('restaurants').select('name').order('created_at').order('id').limit(1)
+    let restaurantQuery = client.from('restaurants').select('id, name').order('created_at').order('id').limit(1)
     if (restaurantId) restaurantQuery = restaurantQuery.eq('id', restaurantId)
     void Promise.resolve(restaurantQuery.maybeSingle()).then(({ data, error }) => {
       if (error) {
@@ -37,6 +39,7 @@ export function DashboardPage() {
         return
       }
       setRestaurantName(data.name)
+      void getRestaurantAnalytics(data.id).then(setAnalytics).catch(() => setAnalytics(null))
       setIsLoading(false)
     }).catch(() => {
       setLoadError(true)
@@ -62,6 +65,15 @@ export function DashboardPage() {
         </div>
         <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: inicia sesión y crea tu restaurante <ArrowUpRight className="size-4" aria-hidden="true" /></span>
       </div>
+      {analytics && <section aria-labelledby="analytics-title" className="mt-10">
+        <div className="flex items-center justify-between"><h2 id="analytics-title" className="font-display text-3xl">Últimos 7 días</h2><span className="editorial-label text-ink/35">Rendimiento</span></div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <Card className="p-6"><div className="flex items-center justify-between"><Eye className="size-4 text-olive" aria-hidden="true" /><span className="text-xs text-ink/35">Vistas</span></div><p className="mt-5 font-display text-4xl">{analytics.views}</p><p className="mt-1 text-xs text-ink/40">Accesos directos a la carta</p></Card>
+          <Card className="p-6"><div className="flex items-center justify-between"><QrCode className="size-4 text-clay" aria-hidden="true" /><span className="text-xs text-ink/35">QR</span></div><p className="mt-5 font-display text-4xl">{analytics.scans}</p><p className="mt-1 text-xs text-ink/40">Aperturas desde códigos QR</p></Card>
+          <Card className="p-6"><div className="flex items-center justify-between"><Smartphone className="size-4 text-olive" aria-hidden="true" /><span className="text-xs text-ink/35">Móvil</span></div><p className="mt-5 font-display text-4xl">{analytics.mobileShare}%</p><p className="mt-1 text-xs text-ink/40">De todas las visitas registradas</p></Card>
+        </div>
+        <Card className="mt-4 p-6"><div className="flex h-28 items-end gap-2" aria-label="Visitas por día">{analytics.daily.map((day) => { const value = day.views + day.scans; const maximum = Math.max(1, ...analytics.daily.map((entry) => entry.views + entry.scans)); return <div key={day.date} className="flex flex-1 flex-col items-center gap-2"><span className="w-full rounded-t-lg bg-olive/65 transition" style={{ height: `${Math.max(6, (value / maximum) * 80)}px` }} title={`${day.date}: ${value}`} /><span className="text-[0.6rem] text-ink/35">{day.date.slice(8)}</span></div> })}</div></Card>
+      </section>}
       <section aria-labelledby="setup-title" className="mt-12">
         <div className="flex items-center justify-between">
           <h2 id="setup-title" className="font-display text-3xl">Tres pasos para publicar</h2>
