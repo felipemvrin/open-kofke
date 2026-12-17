@@ -16,7 +16,7 @@ export function DashboardPage() {
         <div>
           <Badge>Base lista</Badge>
           <h1 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Tu espacio de trabajo.</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">Un punto de partida claro para una plataforma de restaurantes rápida, segura y multiusuario.</p>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-ink/55">Un punto de partida claro para una plataforma rápida y segura, con espacios independientes para cada restaurante.</p>
         </div>
         <span className="inline-flex items-center gap-2 self-start text-sm font-semibold text-olive sm:self-auto">Siguiente: autenticación <ArrowUpRight className="size-4" aria-hidden="true" /></span>
       </div>
