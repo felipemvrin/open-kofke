@@ -1,6 +1,6 @@
 import { ArrowLeft, MapPin } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { getPublishedRestaurant, type PublicRestaurant } from '@/features/menu-editor/menu-service'
 import { detectQrScan, recordPublicMenuEvent } from '@/features/public-menu/analytics'
@@ -11,6 +11,7 @@ const currency = new Intl.NumberFormat('es-CL', { style: 'currency', currency: '
 
 export function PublicMenuPage() {
   const { restaurantSlug = '' } = useParams()
+  const location = useLocation()
   const [searchParams] = useSearchParams()
   const isPreview = searchParams.get('preview') === 'true'
   const [restaurant, setRestaurant] = useState<PublicRestaurant | null>(null)
@@ -18,6 +19,7 @@ export function PublicMenuPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({})
+  const lastRecordedVisit = useRef<string | null>(null)
 
   usePageMetadata({
     title: restaurant?.name ?? 'Carta no disponible',
@@ -28,13 +30,22 @@ export function PublicMenuPage() {
   })
 
   useEffect(() => {
+    let isCurrent = true
     void getPublishedRestaurant(restaurantSlug, isPreview)
       .then((data) => {
+        if (!isCurrent) return
         setRestaurant(data)
         setActiveMenuId(data?.menus[0]?.id ?? null)
         if (!data) return
-        const eventType = detectQrScan() ? 'qr_scan' : 'menu_view'
-        void recordPublicMenuEvent(restaurantSlug, data.menus[0]?.id ?? null, eventType)
+        if (!isPreview) {
+          const menuId = data.menus[0]?.id ?? null
+          const eventType = detectQrScan() ? 'qr_scan' : 'menu_view'
+          const visitKey = `${location.key}:${restaurantSlug}:${menuId}:${eventType}`
+          if (lastRecordedVisit.current !== visitKey) {
+            lastRecordedVisit.current = visitKey
+            void recordPublicMenuEvent(restaurantSlug, menuId, eventType)
+          }
+        }
         const client = getSupabaseClient()
         if (!client) return
         const images = data.menus.flatMap((menu) => menu.menu_categories.flatMap((category) => category.menu_items.flatMap((item) => item.product_images)))
@@ -46,11 +57,20 @@ export function PublicMenuPage() {
         void Promise.all(assets.map(async (asset) => {
           const { data: signed } = await client.storage.from('restaurant-media').createSignedUrl(asset.path, 3600)
           return signed ? [asset.key, signed.signedUrl] as const : null
-        })).then((entries) => setImageUrls(Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => Boolean(entry)))))
+        })).then((entries) => {
+          if (isCurrent) setImageUrls(Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => Boolean(entry))))
+        })
       })
-      .catch(() => setHasError(true))
-      .finally(() => setIsLoading(false))
-  }, [restaurantSlug, isPreview])
+      .catch(() => {
+        if (isCurrent) setHasError(true)
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoading(false)
+      })
+    return () => {
+      isCurrent = false
+    }
+  }, [restaurantSlug, isPreview, location.key])
 
   if (isLoading) return <main className="grid min-h-screen place-items-center bg-[#f7f2e7]" aria-busy="true"><span className="size-7 animate-spin rounded-full border-2 border-ink/15 border-t-olive" aria-label="Cargando carta" /></main>
   if (hasError) return <UnavailableMenu />
