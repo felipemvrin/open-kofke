@@ -57,9 +57,13 @@ export function MenuEditorPage() {
     setIsPublishing(true)
     setError(null)
     try {
-      const published = !data.restaurant.is_published
+      const published = !data.menu.is_published
       await publishRestaurant(data.menu.id, published)
-      setData((current) => current ? { ...current, restaurant: { ...current.restaurant, is_published: published }, menu: { ...current.menu, is_published: published } } : current)
+      setData((current) => {
+        if (!current) return current
+        const menus = current.menus.map((menu) => menu.id === data.menu.id ? { ...menu, is_published: published } : menu)
+        return { ...current, menus, restaurant: { ...current.restaurant, is_published: menus.some((menu) => menu.is_published) }, menu: current.menu.id === data.menu.id ? { ...current.menu, is_published: published } : current.menu }
+      })
     } catch {
       setError('No pudimos cambiar el estado de publicación.')
     } finally {
@@ -105,13 +109,13 @@ export function MenuEditorPage() {
     <main className="mx-auto max-w-6xl px-5 py-9 sm:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
         <div>
-          <Badge>{data.restaurant.is_published ? 'Carta publicada' : 'Borrador'}</Badge>
+          <Badge>{data.menu.is_published ? 'Carta publicada' : 'Borrador'}</Badge>
           {isEditingMenu ? <div className="mt-4 flex gap-2"><Input value={menuName} onChange={(event) => setMenuName(event.target.value)} aria-label="Nombre de la carta" /><Button onClick={() => void updateMenu(data.menu.id, { name: menuName.trim() }).then(() => { setData({ ...data, menu: { ...data.menu, name: menuName.trim() } }); setIsEditingMenu(false) }).catch(() => setError('No pudimos renombrar la carta.'))} disabled={!menuName.trim()}>Guardar</Button><Button variant="ghost" onClick={() => setIsEditingMenu(false)} aria-label="Cancelar edición"><X className="size-4" aria-hidden="true" /></Button></div> : <div className="mt-4 flex items-center gap-3"><h1 className="font-display text-5xl leading-none">{data.menu.name}</h1><Button variant="ghost" size="icon" onClick={() => setIsEditingMenu(true)} aria-label="Editar nombre de la carta"><Edit3 className="size-4" aria-hidden="true" /></Button></div>}
           <p className="mt-3 text-sm text-ink/50">{data.categories.length} categorías · {data.categories.reduce((total, category) => total + category.items.length, 0)} platos</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link to={`/r/${data.restaurant.slug}?preview=true`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-sm font-semibold"><Eye className="size-4" aria-hidden="true" /> Vista previa</Link>
-          <Button onClick={() => void handlePublish()} disabled={isPublishing || data.categories.every((category) => category.items.length === 0)}><Send className="size-4" aria-hidden="true" /> {isPublishing ? 'Guardando…' : data.restaurant.is_published ? 'Despublicar' : 'Publicar carta'}</Button>
+          <Button onClick={() => void handlePublish()} disabled={isPublishing || (!data.menu.is_published && data.categories.every((category) => category.items.length === 0))}><Send className="size-4" aria-hidden="true" /> {isPublishing ? 'Guardando…' : data.menu.is_published ? 'Despublicar' : 'Publicar carta'}</Button>
         </div>
       </div>
       <Card className="mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">

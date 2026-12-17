@@ -31,12 +31,11 @@ export async function getRestaurantWorkspace(restaurantId?: string, menuId?: str
     .eq('restaurant_id', restaurant.id)
     .order('position')
   if (menusError) throw menusError
-  let menu = menuId ? menus.find((candidate) => candidate.id === menuId) : menus[0]
+  let menu = menus.find((candidate) => candidate.id === menuId) ?? menus[0]
   if (!menu) {
-    menu = await createMenu(restaurant.id, menus.length === 0 ? 'Carta principal' : undefined, menus.length)
+    menu = await createMenu(restaurant.id, 'Carta principal', 0)
     menus.push(menu)
   }
-  if (menus.length === 0) return { restaurant, menus, menu, categories: [], dietaryLabels: await getDietaryLabels(restaurant.id) }
 
   const { data: categories, error: categoryError } = await client
     .from('menu_categories')
