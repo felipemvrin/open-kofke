@@ -34,6 +34,8 @@ export type RestaurantRow = {
   address: string | null
   logo_path: string | null
   cover_path: string | null
+  accent_color: string
+  background_color: string
   is_published: boolean
   created_at: string
   updated_at: string
@@ -77,6 +79,32 @@ export type MenuItemRow = {
   updated_at: string
 }
 
+export type ProductVariantRow = {
+  id: string
+  menu_item_id: string
+  name: string
+  price: number
+  position: number
+  created_at: string
+  updated_at: string
+}
+
+export type ProductImageRow = {
+  id: string
+  menu_item_id: string
+  storage_path: string
+  alt_text: string | null
+  position: number
+  created_at: string
+}
+
+export type DietaryLabelRow = {
+  id: string
+  restaurant_id: string
+  name: string
+  slug: string
+}
+
 export type Database = {
   public: {
     Tables: {
@@ -86,6 +114,10 @@ export type Database = {
       menus: { Row: MenuRow; Insert: Partial<MenuRow> & Pick<MenuRow, 'restaurant_id' | 'name' | 'slug'>; Update: Partial<MenuRow>; Relationships: [] }
       menu_categories: { Row: MenuCategoryRow; Insert: Partial<MenuCategoryRow> & Pick<MenuCategoryRow, 'menu_id' | 'name'>; Update: Partial<MenuCategoryRow>; Relationships: [] }
       menu_items: { Row: MenuItemRow; Insert: Partial<MenuItemRow> & Pick<MenuItemRow, 'category_id' | 'name'>; Update: Partial<MenuItemRow>; Relationships: [] }
+      product_variants: { Row: ProductVariantRow; Insert: Partial<ProductVariantRow> & Pick<ProductVariantRow, 'menu_item_id' | 'name' | 'price'>; Update: Partial<ProductVariantRow>; Relationships: [] }
+      product_images: { Row: ProductImageRow; Insert: Partial<ProductImageRow> & Pick<ProductImageRow, 'menu_item_id' | 'storage_path'>; Update: Partial<ProductImageRow>; Relationships: [] }
+      dietary_labels: { Row: DietaryLabelRow; Insert: Partial<DietaryLabelRow> & Pick<DietaryLabelRow, 'restaurant_id' | 'name' | 'slug'>; Update: Partial<DietaryLabelRow>; Relationships: [] }
+      menu_item_dietary_labels: { Row: { menu_item_id: string; dietary_label_id: string }; Insert: { menu_item_id: string; dietary_label_id: string }; Update: never; Relationships: [] }
     }
     Views: Record<string, never>
     Functions: {
