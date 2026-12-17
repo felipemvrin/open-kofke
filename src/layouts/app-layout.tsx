@@ -1,4 +1,5 @@
 import { LayoutDashboard, LogOut, MenuSquare, Settings, Store } from 'lucide-react'
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Wordmark } from '@/components/brand/wordmark'
 import { useAuth } from '@/features/auth/use-auth'
@@ -14,10 +15,16 @@ const navigation = [
 export function AppLayout() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const [signOutError, setSignOutError] = useState(false)
 
   async function handleSignOut() {
-    await signOut()
-    navigate('/', { replace: true })
+    setSignOutError(false)
+    try {
+      await signOut()
+      navigate('/', { replace: true })
+    } catch {
+      setSignOutError(true)
+    }
   }
 
   return (
@@ -58,6 +65,7 @@ export function AppLayout() {
             </button>
           </div>
         </header>
+        {signOutError && <p role="alert" className="border-b border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800 sm:px-8">No pudimos cerrar sesión. Comprueba tu conexión e inténtalo nuevamente.</p>}
         <Outlet />
       </div>
     </div>

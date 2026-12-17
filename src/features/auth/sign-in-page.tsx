@@ -1,6 +1,6 @@
 import { ArrowLeft, Check, Mail } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Wordmark } from '@/components/brand/wordmark'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -9,12 +9,17 @@ import { useAuth } from '@/features/auth/use-auth'
 
 export function SignInPage() {
   const { user, isConfigured, isLoading, signInWithEmail } = useAuth()
+  const location = useLocation()
+  const requestedPath = (location.state as { from?: unknown } | null)?.from
+  const returnTo = typeof requestedPath === 'string' && (requestedPath === '/app' || requestedPath.startsWith('/app/'))
+    ? requestedPath
+    : '/app'
   const [email, setEmail] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [isSent, setIsSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (user) return <Navigate to="/app" replace />
+  if (user) return <Navigate to={returnTo} replace />
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -22,7 +27,7 @@ export function SignInPage() {
     setIsSending(true)
 
     try {
-      await signInWithEmail(email.trim())
+      await signInWithEmail(email.trim(), returnTo)
       setIsSent(true)
     } catch {
       setError('No pudimos enviar el enlace. Revisa el correo e inténtalo nuevamente.')
