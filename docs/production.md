@@ -2,7 +2,7 @@
 
 ## Environment
 
-Create `.env.local` for local execution and configure the same public variables in Vercel:
+Create `.env.local` for local execution and keep the same public variables available during Cloudflare Pages builds:
 
 ```env
 VITE_SUPABASE_URL=https://clhchcinolqyxdwhpmpe.supabase.co
@@ -16,21 +16,41 @@ Never use a service-role or secret key in a `VITE_*` variable. `.env.local` is i
 - Apply migrations with `supabase db push --remote`.
 - Confirm migrations with `supabase migration list --remote`.
 - Compare remote configuration with `supabase config diff --remote`.
-- After the production URL changes, update `auth.site_url` and `auth.additional_redirect_urls`, review the diff, then run `supabase config push --remote`.
+- The production Site URL is `https://open-kofke.pages.dev` with local and Pages preview redirects configured.
 
-The current `supabase/config.toml` represents the linked remote configuration. A claimed Vercel domain replaces the temporary deployment URL.
+## Cloudflare Pages
 
-## Vercel
+The Cloudflare project is `open-kofke` and is deployed to:
 
-`vercel.json` configures the Vite build, SPA history fallback, and security headers. Deploy from an authenticated Vercel account:
-
-```bash
-npx vercel login
-npx vercel link
-npx vercel --prod
+```text
+https://open-kofke.pages.dev
 ```
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Preview and Production in Vercel. After the first permanent deployment, allow its origin in Supabase Auth and redeploy if credentials changed.
+Deploy from an authenticated Wrangler session:
+
+```bash
+npx wrangler login
+npm run deploy:cloudflare
+```
+
+`wrangler.toml` selects `dist` as the asset directory. Files in `public/_redirects` and `public/_headers` provide SPA routing and production security headers.
+
+For Cloudflare dashboard deployments, use:
+
+```text
+Build command: npm run build
+Build output: dist
+```
+
+## Permanent demo
+
+The demo restaurant is created idempotently by `202612170009_permanent_demo_menu.sql`:
+
+```text
+https://open-kofke.pages.dev/r/casa-oliva
+```
+
+It contains categories, dishes, variants, branding, and published menu data intended for public demonstration.
 
 ## QA checklist
 
@@ -43,7 +63,7 @@ Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Preview and Production 
 7. Publish, reload the public route, and validate the SVG QR.
 8. Confirm a direct public visit increases “Vistas” and a `?source=qr` visit increases “QR”.
 9. Unpublish and verify the public route returns the unavailable state.
-10. Run the automated checks:
+10. Run:
 
 ```bash
 npm run check
@@ -54,6 +74,6 @@ npm run smoke:production
 
 - RLS protects every tenant table; `GRANT` only exposes rows admitted by those policies.
 - Anonymous users can read published rows but cannot create or update tenant data.
-- Publication invariants prevent an empty menu from becoming public and synchronize restaurant/menu state through database triggers.
+- Publication invariants prevent an empty menu from becoming public.
 - Uploads are validated by MIME, size, bucket policy, and path-scoped restaurant permissions.
-- `vercel.json` includes anti-framing, MIME sniffing, referrer, permissions, and CSP headers.
+- Cloudflare Pages applies anti-framing, MIME sniffing, referrer, permissions, and CSP headers.
