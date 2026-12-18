@@ -33,8 +33,7 @@ additional_redirect_urls = [
   "http://localhost:5173",
   "http://localhost:5173/app",
   "https://open-kofke.pages.dev",
-  "https://open-kofke.pages.dev/app",
-  "https://*.open-kofke.pages.dev"
+  "https://open-kofke.pages.dev/app"
 ]
 enable_signup = true
 
