@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke:production": "node --env-file=.env.local scripts/smoke-production.mjs",
+    "deploy:cloudflare": "npm run build && wrangler pages deploy dist --project-name open-kofke --branch main --commit-dirty=true",
     "preview": "vite preview"
   },
   "dependencies": {

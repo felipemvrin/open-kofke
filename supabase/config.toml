@@ -28,12 +28,13 @@ enabled = false
 
 [auth]
 enabled = true
-site_url = "https://zippy-fluorine-bz9fwuw.tmp.now"
+site_url = "https://open-kofke.pages.dev"
 additional_redirect_urls = [
   "http://localhost:5173",
   "http://localhost:5173/app",
-  "https://zippy-fluorine-bz9fwuw.tmp.now",
-  "https://zippy-fluorine-bz9fwuw.tmp.now/app"
+  "https://open-kofke.pages.dev",
+  "https://open-kofke.pages.dev/app",
+  "https://*.open-kofke.pages.dev"
 ]
 enable_signup = true
 
