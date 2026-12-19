@@ -38,3 +38,8 @@ export async function uploadHeroImage(restaurantId: string, menuId: string, file
   if (error) throw error
   return path
 }
+
+export async function removeHeroImage(path: string) {
+  const { error } = await clientOrThrow().storage.from('restaurant-media').remove([path])
+  if (error) throw error
+}

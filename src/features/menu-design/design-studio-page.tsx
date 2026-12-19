@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { getRestaurantWorkspace, type MenuEditorData } from '@/features/menu-editor/menu-service'
-import { getMenuDesign, saveMenuDesign, uploadHeroImage } from '@/features/menu-design/design-service'
+import { getMenuDesign, removeHeroImage, saveMenuDesign, uploadHeroImage } from '@/features/menu-design/design-service'
 import { MenuEditorPreview } from '@/features/menu-design/menu-preview'
 import { fontOptions, heroLibrary, templates } from '@/features/menu-design/templates'
 import type { MenuDesignSettings, TemplateId } from '@/features/menu-design/types'
@@ -27,6 +27,14 @@ const fontClass = (font: string) => {
 
 type Viewport = 'desktop' | 'tablet' | 'mobile'
 type DetailPanel = 'edition' | 'typography' | 'hero' | 'layout'
+
+async function resolveHeroImageUrl(settings: MenuDesignSettings) {
+  if (!settings.hero_storage_path) return settings.hero_image_url
+  const client = getSupabaseClient()
+  if (!client) return settings.hero_image_url
+  const { data } = await client.storage.from('restaurant-media').createSignedUrl(settings.hero_storage_path, 3600)
+  return data?.signedUrl ?? settings.hero_image_url
+}
 
 export function DesignStudioPage() {
   const navigate = useNavigate()
@@ -67,25 +75,18 @@ export function DesignStudioPage() {
           setItemImageUrls(Object.fromEntries(signedImages.filter((entry): entry is readonly [string, string] => Boolean(entry))))
         }
         setSavedSettings(design)
-        await resolveHeroUrl(design)
+        setHeroImageUrl(await resolveHeroImageUrl(design))
       })
       .catch(() => setError('No pudimos abrir el estudio de diseño.'))
       .finally(() => setIsLoading(false))
-
-    async function resolveHeroUrl(design: MenuDesignSettings) {
-      if (!design.hero_storage_path) {
-        setHeroImageUrl(design.hero_image_url)
-        return
-      }
-      const client = getSupabaseClient()
-      if (!client) return
-      const { data } = await client.storage.from('restaurant-media').createSignedUrl(design.hero_storage_path, 3600)
-      setHeroImageUrl(data?.signedUrl ?? design.hero_image_url)
-    }
   }, [menuId, navigate, restaurantId])
 
   function updateDesign(patch: Partial<MenuDesignSettings>, remember = true) {
     if (!settings) return
+    const obsoleteUndoPath = remember ? previousSettings?.hero_storage_path : null
+    if (obsoleteUndoPath && obsoleteUndoPath !== settings.hero_storage_path && obsoleteUndoPath !== savedSettings?.hero_storage_path) {
+      void removeHeroImage(obsoleteUndoPath).catch(() => undefined)
+    }
     if (remember) setPreviousSettings(settings)
     setSettings({ ...settings, ...patch })
     if (patch.hero_image_url !== undefined) setHeroImageUrl(patch.hero_image_url)
@@ -102,8 +103,12 @@ export function DesignStudioPage() {
 
   function undo() {
     if (!previousSettings) return
+    const discardedPath = settings?.hero_storage_path
+    if (discardedPath && discardedPath !== previousSettings.hero_storage_path && discardedPath !== savedSettings?.hero_storage_path) {
+      void removeHeroImage(discardedPath).catch(() => undefined)
+    }
     setSettings(previousSettings)
-    setHeroImageUrl(previousSettings.hero_image_url)
+    void resolveHeroImageUrl(previousSettings).then(setHeroImageUrl)
     setPreviousSettings(null)
     setMessage('Diseño anterior restaurado.')
   }
@@ -116,6 +121,10 @@ export function DesignStudioPage() {
       const saved = await saveMenuDesign(settings)
       setSettings(saved)
       setSavedSettings(saved)
+      setPreviousSettings(null)
+      const obsoletePaths = new Set([savedSettings?.hero_storage_path, settings.hero_storage_path, previousSettings?.hero_storage_path])
+      obsoletePaths.delete(saved.hero_storage_path)
+      for (const path of obsoletePaths) if (path) void removeHeroImage(path).catch(() => undefined)
       setMessage('Diseño guardado.')
     } catch {
       setError('No pudimos guardar el diseño. Revisa tu conexión e inténtalo nuevamente.')

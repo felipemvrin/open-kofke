@@ -13,9 +13,10 @@ type MenuPreviewProps = {
   className?: string
   compact?: boolean
   imageUrls?: Record<string, string>
+  showSampleContent?: boolean
 }
 
-export function MenuPreview({ data, settings, heroImageUrl, imageUrls = {}, className = '', compact = false }: MenuPreviewProps) {
+export function MenuPreview({ data, settings, heroImageUrl, imageUrls = {}, className = '', compact = false, showSampleContent = false }: MenuPreviewProps) {
   const template = resolveTemplate(settings.template_id)
   const style = {
     '--menu-bg': settings.color_mode === 'dark' ? '#151713' : '#f8f5ed',
@@ -32,7 +33,7 @@ export function MenuPreview({ data, settings, heroImageUrl, imageUrls = {}, clas
   } as CSSProperties
   const image = heroImageUrl ?? settings.hero_image_url
   const itemCount = data.categories.reduce((count, category) => count + category.items.length, 0)
-  const displayCategories = itemCount ? data.categories : [
+  const displayCategories = itemCount || !showSampleContent ? data.categories : [
     { id: 'sample-1', name: 'Para comenzar', description: 'Sabores frescos y estacionales.', items: [
       { id: 'sample-item-1', name: 'Betarraga asada', description: 'Labneh, nuez, miel y hierbas.', price: 12500, is_featured: true, variants: [], labels: [], imageId: null, imageAlt: null },
       { id: 'sample-item-2', name: 'Burrata del valle', description: 'Tomates maduros, albahaca y aceite de oliva.', price: 13900, is_featured: false, variants: [], labels: [], imageId: null, imageAlt: null },
@@ -75,5 +76,5 @@ export function MenuPreview({ data, settings, heroImageUrl, imageUrls = {}, clas
 }
 
 export function MenuEditorPreview({ data, ...props }: Omit<MenuPreviewProps, 'data'> & { data: MenuEditorData }) {
-  return <MenuPreview data={editorPreviewData(data)} {...props} />
+  return <MenuPreview data={editorPreviewData(data)} showSampleContent {...props} />
 }

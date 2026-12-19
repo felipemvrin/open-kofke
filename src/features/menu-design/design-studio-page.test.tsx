@@ -1,8 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defaultDesign } from './templates'
 import { DesignStudioPage } from './design-studio-page'
+
+const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }))
 
 vi.mock('@/features/menu-editor/menu-service', () => ({
   getRestaurantWorkspace: vi.fn().mockResolvedValue({
@@ -16,11 +19,16 @@ vi.mock('@/features/menu-editor/menu-service', () => ({
 
 vi.mock('@/features/menu-design/design-service', () => ({
   getMenuDesign: vi.fn().mockImplementation(async (menuId: string) => defaultDesign(menuId)),
+  removeHeroImage: vi.fn().mockResolvedValue(undefined),
   saveMenuDesign: vi.fn(),
   uploadHeroImage: vi.fn(),
 }))
 
-vi.mock('@/lib/supabase/client', () => ({ getSupabaseClient: vi.fn(() => null) }))
+vi.mock('@/lib/supabase/client', () => ({
+  getSupabaseClient: vi.fn(() => ({ storage: { from: () => ({ createSignedUrl }) } })),
+}))
+
+afterEach(cleanup)
 
 describe('DesignStudioPage', () => {
   it('presents all ten editorial identities and the live preview', async () => {
@@ -31,5 +39,22 @@ describe('DesignStudioPage', () => {
       expect(screen.getByText(name)).toBeInTheDocument()
     }
     expect(screen.getByText('Previsualización en tiempo real')).toBeInTheDocument()
+  })
+
+  it('resolves an uploaded hero again after undo', async () => {
+    const user = userEvent.setup()
+    const { getMenuDesign } = await import('@/features/menu-design/design-service')
+    const design = { ...defaultDesign('menu-1'), hero_image_url: null, hero_storage_path: 'restaurant-1/heroes/menu-1.jpg' }
+    vi.mocked(getMenuDesign).mockResolvedValueOnce(design)
+    createSignedUrl.mockResolvedValue({ data: { signedUrl: 'https://storage.example/hero.jpg' } })
+
+    render(<MemoryRouter initialEntries={['/app/menus/design?restaurant=restaurant-1&menu=menu-1']}><DesignStudioPage /></MemoryRouter>)
+
+    await screen.findByText('Estudio de diseño')
+    await user.click(screen.getByRole('button', { name: 'Dark Edition' }))
+    await user.click(screen.getByRole('button', { name: 'Restaurar diseño anterior' }))
+
+    expect(createSignedUrl).toHaveBeenLastCalledWith('restaurant-1/heroes/menu-1.jpg', 3600)
+    await waitFor(() => expect(document.querySelector('.menu-preview-hero-image')).toHaveAttribute('src', 'https://storage.example/hero.jpg'))
   })
 })
