@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUp, Check, Edit3, Eye, Plus, Send, Star, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, Check, Edit3, Eye, Palette, Plus, Send, Star, Trash2, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
@@ -114,6 +114,7 @@ export function MenuEditorPage() {
           <p className="mt-3 text-sm text-ink/50">{data.categories.length} categorías · {data.categories.reduce((total, category) => total + category.items.length, 0)} platos</p>
         </div>
         <div className="flex flex-wrap gap-3">
+          <Link to={`/app/menus/design?restaurant=${encodeURIComponent(data.restaurant.id)}&menu=${encodeURIComponent(data.menu.id)}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-sm font-semibold"><Palette className="size-4" aria-hidden="true" /> Estudio de diseño</Link>
           <Link to={`/r/${data.restaurant.slug}?preview=true`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-sm font-semibold"><Eye className="size-4" aria-hidden="true" /> Vista previa</Link>
           <Button onClick={() => void handlePublish()} disabled={isPublishing || (!data.menu.is_published && data.categories.every((category) => category.items.length === 0))}><Send className="size-4" aria-hidden="true" /> {isPublishing ? 'Guardando…' : data.menu.is_published ? 'Despublicar' : 'Publicar carta'}</Button>
         </div>

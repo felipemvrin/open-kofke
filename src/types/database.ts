@@ -1,3 +1,5 @@
+import type { MenuDesignSettings } from '@/features/menu-design/types'
+
 export type Json =
   | string
   | number
@@ -119,6 +121,7 @@ export type Database = {
       dietary_labels: { Row: DietaryLabelRow; Insert: Partial<DietaryLabelRow> & Pick<DietaryLabelRow, 'restaurant_id' | 'name' | 'slug'>; Update: Partial<DietaryLabelRow>; Relationships: [] }
       menu_item_dietary_labels: { Row: { menu_item_id: string; dietary_label_id: string }; Insert: { menu_item_id: string; dietary_label_id: string }; Update: never; Relationships: [] }
       menu_events: { Row: { id: string; restaurant_id: string; menu_id: string | null; event_type: 'menu_view' | 'qr_scan'; occurred_at: string; device_type: 'mobile' | 'tablet' | 'desktop' | 'unknown' }; Insert: never; Update: never; Relationships: [] }
+      menu_design_settings: { Row: MenuDesignSettings; Insert: Partial<MenuDesignSettings> & Pick<MenuDesignSettings, 'menu_id' | 'template_id'>; Update: Partial<MenuDesignSettings>; Relationships: [] }
     }
     Views: Record<string, never>
     Functions: {

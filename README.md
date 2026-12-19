@@ -8,11 +8,11 @@ This repository contains the frontend foundation and the first Supabase schema:
 
 - React 19 + strict TypeScript + Vite.
 - Tailwind CSS v4 and shadcn-style reusable primitives.
-- Motion, Lucide, and locally bundled Roboto Slab / Manrope typography.
-- Public site, staged sign-in, workspace shell, and permanent public menu routes.
+- Motion, Lucide, and a locally bundled premium font library.
+- Responsive public site, authenticated workspace, and permanent public menu routes.
 - Supabase browser integration, multi-tenant tables, RLS policies, and scoped media storage.
 
-The MVP includes Supabase magic-link authentication, protected workspace routes, transactional onboarding, restaurant branding, multiple menus, category/dish CRUD, variants, dietary labels, product imagery, public publication, and downloadable QR codes. Live use requires the Supabase migrations and public environment credentials.
+The MVP includes magic-link authentication, transactional onboarding, restaurant branding, multiple menus, category/dish CRUD, variants, dietary labels, product imagery, public publication, downloadable QR codes, private analytics, and a real-time design studio with 10 editorial menu templates. Live use requires the Supabase migrations and public environment credentials.
 
 ## Local setup
 
@@ -36,7 +36,7 @@ npm run check
 
 ## Supabase
 
-Apply `supabase/migrations/202612160001_initial_schema.sql` to a development Supabase project through the Supabase CLI. The migration creates tenant entities, publication-aware RLS policies, helper functions, and the `restaurant-media` bucket. Regenerate `src/types/database.ts` after applying schema changes.
+Apply all files in `supabase/migrations/` through the Supabase CLI. The migration chain creates tenant entities, publication-aware RLS, media policies, analytics, commercial foundations, and independent menu-design settings. Regenerate `src/types/database.ts` after schema changes.
 
 ## Documentation
 
@@ -44,5 +44,6 @@ Apply `supabase/migrations/202612160001_initial_schema.sql` to a development Sup
 - [Database and security model](docs/database.md)
 - [Delivery roadmap](docs/roadmap.md)
 - [Production readiness](docs/production.md)
+- [Premium menu design system](docs/menu-design-system.md)
 
 OPEN KOFKE — Digital menus, thoughtfully crafted.
