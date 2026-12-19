@@ -32,16 +32,23 @@
 - Safe item image upload and deletion with publication-aware access.
 - Empty, loading, error, and confirmation states with live public preview.
 
-## Phase 5 — Production publication (in progress)
+## Phase 5 — Production publication (implemented)
 
-- Published restaurant/menu resolution, accessible navigation, and QR are implemented.
-- Dynamic page metadata and Cloudflare Pages production security headers are implemented.
-- Remote migrations, grants, and publication invariants are applied.
-- Complete a two-account tenant-isolation test against production.
-- View and QR analytics are collected anonymously and shown as 7-day aggregates.
-- Complete a two-account tenant-isolation test against production.
+- Published restaurant/menu resolution, accessible navigation, and QR.
+- Dynamic page metadata and Cloudflare Pages production security headers.
+- Remote migrations, grants, and publication invariants.
+- Privacy-first direct/QR analytics with seven-day aggregates.
+- Permanent demo: `https://open-kofke.pages.dev/r/casa-oliva`.
 
-## Phase 6 — Commercial readiness
+## Phase 6 — Premium menu design studio (implemented)
+
+- Ten data-driven editorial templates with distinct composition and typography.
+- Independent light/dark editions, typography tokens, Hero controls, image library, and uploads.
+- Responsive live preview and one-click restoration of the previous design.
+- Design settings persisted separately from menu content and shared by the public renderer.
+- Latin-only font delivery, accessible controls, and lightweight template switching.
+
+## Phase 7 — Commercial readiness
 
 - Plans, limits, and billing integration.
 - Custom domains and multiple branches.

@@ -60,10 +60,11 @@ It contains categories, dishes, variants, branding, and published menu data inte
 4. Create a second restaurant/menu with another test account and verify it is not visible to the first account.
 5. Add categories, dishes, variants, labels, and an image.
 6. Confirm drafts and unavailable dishes are absent from `/r/<slug>`.
-7. Publish, reload the public route, and validate the SVG QR.
-8. Confirm a direct public visit increases “Vistas” and a `?source=qr` visit increases “QR”.
-9. Unpublish and verify the public route returns the unavailable state.
-10. Run:
+7. Open the design studio, switch among all templates, test light/dark, type, Hero, and mobile preview, then save.
+8. Publish, reload the public route, validate the same design, and test the SVG QR.
+9. Confirm a direct public visit increases “Vistas” and a `?source=qr` visit increases “QR”.
+10. Unpublish and verify the public route returns the unavailable state.
+11. Run:
 
 ```bash
 npm run check

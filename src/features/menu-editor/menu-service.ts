@@ -1,3 +1,4 @@
+import type { MenuDesignSettings } from '@/features/menu-design/types'
 import { imageExtension, validateRestaurantImage } from '@/lib/image-upload'
 import { getSupabaseClient } from '@/lib/supabase/client'
 import type { DietaryLabelRow, MenuCategoryRow, MenuItemRow, MenuRow, ProductImageRow, ProductVariantRow, RestaurantRow } from '@/types/database'
@@ -11,7 +12,8 @@ function clientOrThrow() {
 export type MenuEditorItem = MenuItemRow & { variants: ProductVariantRow[]; image: ProductImageRow | null; dietaryLabelIds: string[] }
 export type PublicMenuItem = MenuItemRow & { product_variants: ProductVariantRow[]; product_images: ProductImageRow[]; menu_item_dietary_labels: { dietary_labels: DietaryLabelRow }[] }
 export type PublicCategory = MenuCategoryRow & { menu_items: PublicMenuItem[] }
-export type PublicRestaurant = RestaurantRow & { menus: (MenuRow & { menu_categories: PublicCategory[] })[] }
+export type PublicMenu = MenuRow & { menu_categories: PublicCategory[]; menu_design_settings: MenuDesignSettings | null }
+export type PublicRestaurant = RestaurantRow & { menus: PublicMenu[] }
 export type MenuEditorData = { restaurant: RestaurantRow; menus: MenuRow[]; menu: MenuRow; categories: (MenuCategoryRow & { items: MenuEditorItem[] })[]; dietaryLabels: DietaryLabelRow[] }
 
 export async function getRestaurantWorkspace(restaurantId?: string, menuId?: string): Promise<MenuEditorData | null> {
@@ -125,7 +127,7 @@ export async function getPublishedRestaurant(slug: string, preview = false): Pro
   const client = clientOrThrow()
   let restaurantQuery = client
     .from('restaurants')
-    .select('*, menus!inner(*, menu_categories!inner(*, menu_items(*, product_variants(*), product_images(*), menu_item_dietary_labels(dietary_labels(*)))))')
+    .select('*, menus!inner(*, menu_design_settings(*), menu_categories!inner(*, menu_items(*, product_variants(*), product_images(*), menu_item_dietary_labels(dietary_labels(*)))))')
     .eq('slug', slug)
   if (!preview) {
     restaurantQuery = restaurantQuery
